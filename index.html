@@ -1814,6 +1814,33 @@ tbody tr:last-child td{border-bottom:0;}
 .acct-sec-txt{display:flex; flex-direction:column; gap:2px; min-width:180px; flex:1;}
 .acct-sec-txt b{font-size:13.5px;} .acct-sec-txt span{font-size:12px; color:var(--text-faint); line-height:1.4;}
 .acct-sec-b .btn .icon{width:16px; height:16px;}
+
+/* Tipo do gasto */
+.kind-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.kind-seg button{display:flex; align-items:center; justify-content:center; gap:7px; padding:11px 6px; min-height:46px; border-radius:12px; border:1px solid var(--border); background:var(--bg-elev); color:var(--text-dim); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; line-height:1.15; transition:background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);}
+.kind-seg button i{width:9px; height:9px; border-radius:50%; flex:none;}
+.kind-seg button.on{color:var(--text); background:color-mix(in srgb, var(--kc) 16%, var(--bg-elev)); border-color:var(--kc); box-shadow:0 0 0 3px color-mix(in srgb, var(--kc) 18%, transparent);}
+.kind-seg button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.kind-hint{margin-top:7px; font-size:12px; color:var(--text-faint); line-height:1.45; min-height:17px;}
+.kind-filter{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;}
+.kind-filter.hidden{display:none;}
+.kind-chip{display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:var(--bg-elev); color:var(--text-dim); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);}
+.kind-chip i{width:9px; height:9px; border-radius:50%; background:var(--kc, var(--text-faint)); flex:none;}
+.kind-chip.on{color:var(--text); border-color:var(--kc, var(--accent)); background:color-mix(in srgb, var(--kc, var(--accent)) 15%, var(--bg-elev));}
+.kind-card{margin-bottom:16px;}
+.kind-bar{display:flex; height:16px; border-radius:999px; overflow:hidden; background:var(--surface-2); margin:12px 0 14px; gap:2px;}
+.kind-bar button{border:0; padding:0; cursor:pointer; min-width:4px; background:var(--kc); transition:opacity .15s var(--ease), filter .15s var(--ease);}
+.kind-bar button:hover{filter:brightness(1.12);}
+.kind-bar.has-sel button:not(.on){opacity:.35;}
+.kind-rows{display:grid; gap:2px;}
+.kind-row{display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:10px; padding:9px 6px; border:0; background:none; border-radius:10px; font:inherit; color:inherit; text-align:left; cursor:pointer; width:100%;}
+.kind-row:hover{background:var(--accent-soft);}
+.kind-row i{width:10px; height:10px; border-radius:50%; background:var(--kc);}
+.kind-row .kr-n{font-size:13.5px; font-weight:600;} .kind-row .kr-n small{display:block; font-weight:500; font-size:11.5px; color:var(--text-faint); margin-top:1px;}
+.kind-row .kr-v{font-family:var(--font-mono); font-size:13px;}
+.kind-row .kr-p{font-size:12.5px; font-weight:700; min-width:44px; text-align:right;}
+.kind-note{margin-top:10px; font-size:12px; color:var(--text-faint); line-height:1.5;}
+.kind-tag{display:inline-flex; align-items:center; gap:5px;} .kind-tag i{width:7px; height:7px; border-radius:50%; background:var(--kc);}
 /* Calculadora */
 .calc-btn{border-radius:16px; transition:transform .12s var(--ease), background .2s var(--ease), border-color .2s var(--ease);}
 .calc-btn:active{transform:scale(.94);}
@@ -2242,6 +2269,7 @@ tbody tr:last-child td{border-bottom:0;}
           <select id="txFilterType"><option value="">Todos os tipos</option><option value="income">Receita</option><option value="expense">Despesa</option><option value="transfer">Transferência</option></select>
           <button type="button" class="btn btn-sm txf-toggle" id="txFiltersToggle" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/></svg>Filtros<span class="txf-badge" id="txFiltersBadge" hidden>0</span></button>
           <select id="txFilterCategory" class="tx-adv"><option value="">Todas as categorias</option></select>
+          <select id="txFilterKind" class="tx-adv" aria-label="Tipo do gasto"><option value="">Todos os tipos de gasto</option><option value="essential">Essencial</option><option value="lifestyle">Estilo de vida</option><option value="future">Futuro</option><option value="none">Sem tipo</option></select>
           <select id="txFilterAccount" class="tx-adv"><option value="">Todas as contas</option></select>
           <select id="txFilterGroup" class="tx-adv"><option value="">Todos os grupos</option></select>
           <input type="date" id="txFilterFrom" class="tx-adv" title="De" aria-label="Data inicial">
@@ -2404,6 +2432,13 @@ tbody tr:last-child td{border-bottom:0;}
           <div class="type-toggle" id="ceTypeToggle" style="max-width:340px; margin-bottom:14px;">
             <button type="button" data-ce-type="expense" class="active">Despesas</button>
             <button type="button" data-ce-type="income">Receitas</button>
+          </div>
+          <div class="kind-filter" id="ceKindBar" role="group" aria-label="Filtrar por tipo de gasto">
+            <button type="button" class="kind-chip on" data-ce-kind="">Todos</button>
+            <button type="button" class="kind-chip" data-ce-kind="essential" style="--kc:#3FA796"><i></i>Essencial</button>
+            <button type="button" class="kind-chip" data-ce-kind="lifestyle" style="--kc:#E0A93B"><i></i>Estilo de vida</button>
+            <button type="button" class="kind-chip" data-ce-kind="future" style="--kc:#6F8FE8"><i></i>Futuro</button>
+            <button type="button" class="kind-chip" data-ce-kind="none"><i></i>Sem tipo</button>
           </div>
           <div class="ce-searchwrap">
             <div class="ce-searchbox">
@@ -3853,6 +3888,39 @@ function accountAvailableBalance(accountId){
   return accountBalance(accountId) - envelopeReservedTotal(accountId);
 }
 function categoryById(id){ return state.categories.find(c => c.id === id); }
+/* ---- Tipo do gasto: Essencial / Estilo de vida / Futuro ---- */
+const KINDS = {
+  essential: { label: 'Essencial', color: '#3FA796', hint: 'O que você precisa pra viver: moradia, mercado, saúde, transporte, contas básicas.', ref: 50 },
+  lifestyle: { label: 'Estilo de vida', color: '#E0A93B', hint: 'O que melhora o dia a dia, mas dá pra ajustar: lazer, delivery, assinaturas, compras.', ref: 30 },
+  future:    { label: 'Futuro', color: '#6F8FE8', hint: 'O que constrói o amanhã: investimentos, reserva, dívidas, aportes em metas.', ref: 20 },
+};
+const KIND_ORDER = ['essential', 'lifestyle', 'future'];
+const KIND_NAME_RULES = [
+  ['future', /invest|reserva|poupanc|divida|emprestimo|aporte|previdencia|cofre|meta|tesouro|cdb/],
+  ['essential', /moradi|aluguel|condomin|casa|mercado|supermerc|aliment|saude|farmac|medic|transport|combust|agua|luz|energia|internet|educa|escola|faculd|imposto|taxa|seguro|contas? fixas?|gas\b|telefone/],
+  ['lifestyle', /lazer|restaur|bar\b|viagem|assinatura|stream|roupa|vestu|compra|shopping|beleza|present|entreten|diversao|delivery|jogo|hobby|balada|passeio|cuidados pessoais/],
+];
+function kindFromName(name){
+  const n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (const [k, re] of KIND_NAME_RULES) if (re.test(n)) return k;
+  return null;
+}
+// tipo padrão de uma categoria: o que o usuário definiu, o da categoria-pai ou o que o nome sugere
+function catKind(cat){
+  if (!cat || cat.type !== 'expense') return null;
+  if (cat.kind === 'none') return null;
+  if (KINDS[cat.kind]) return cat.kind;
+  const parent = cat.parentId ? categoryById(cat.parentId) : null;
+  if (parent){ if (parent.kind === 'none') return null; if (KINDS[parent.kind]) return parent.kind; }
+  return kindFromName(cat.name) || (parent ? kindFromName(parent.name) : null);
+}
+// tipo efetivo de uma transação: o escolhido nela, senão o padrão da categoria. 'none' = sem tipo; null = não é despesa
+function txKind(t){
+  if (!t || t.type !== 'expense') return null;
+  if (t.kind === 'none') return 'none';
+  if (KINDS[t.kind]) return t.kind;
+  return catKind(categoryById(t.categoryId)) || 'none';
+}
 // Compara um gasto novo com a média histórica da mesma categoria (excluindo
 // compras parceladas, que naturalmente distorcem a média) — usado pra avisar
 // quando um lançamento foge muito do padrão de gasto da pessoa naquela categoria.
@@ -4900,7 +4968,7 @@ function txRowHtml(t){
     ${isTransfer ? `<span class="dot" style="background:${color}"></span>` : catIconHtml(cat, 'sm')}
     <div>
       <div class="desc">${reaction?`<span title="${reaction.label}">${reaction.emoji}</span> `:''}${label} ${t.recurring ? '<span class="tag tag-recurring">Recorrente</span>' : ''} ${pmTag} ${t.receiptData ? ICONS.paperclip.replace('icon"','icon" style="width:12px;height:12px;vertical-align:-2px;color:var(--text-faint);"') : ''} ${tag ? `<span class="tag" style="background:${tag.color}22; color:${tag.color};">${escapeHtml(tagDisplayName(tag))}</span>` : ''}</div>
-      <div class="meta">${fmtDate(t.date)} · ${isTransfer ? 'Transferência' : (cat?.name || '—')}${!isTransfer && placeLabel ? ' · ' + escapeHtml(placeLabel) : ''}</div>
+      <div class="meta">${fmtDate(t.date)} · ${isTransfer ? 'Transferência' : (cat?.name || '—')}${(!isTransfer && t.type === 'expense' && KINDS[txKind(t)]) ? ` · <span class="kind-tag" style="--kc:${KINDS[txKind(t)].color}"><i></i>${KINDS[txKind(t)].label}</span>` : ''}${!isTransfer && placeLabel ? ' · ' + escapeHtml(placeLabel) : ''}</div>
     </div>
     <div class="amt ${cls}">${sign} ${fmtBRL(t.value)}</div>
   </div>`;
@@ -4911,7 +4979,7 @@ function txRowHtml(t){
    nela E nas subcategorias ligadas a ela. Dá pra filtrar por dia, mês, ano ou
    período livre, e ver quanto foi em cada subcategoria. Só lê os dados — não
    altera nada do que já existe no app. */
-const catExp = { type: 'expense', catId: null, mode: 'all', year: null, month: null, day: '', from: '', to: '', txQ: '', sort: 'date-desc', page: 1, expanded: {} };
+const catExp = { type: 'expense', kind: '', catId: null, mode: 'all', year: null, month: null, day: '', from: '', to: '', txQ: '', sort: 'date-desc', page: 1, expanded: {} };
 let ceCache = { list: [] };
 const CE_PAGE_SIZE = 25;
 const CE_MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -4972,6 +5040,8 @@ const ceSumTx = (list) => list.reduce((s, t) => s + Number(t.value), 0);
 function ceSyncControls(){
   ceInitDefaults();
   $('ceTypeToggle').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.ceType === catExp.type));
+  $('ceKindBar').classList.toggle('hidden', catExp.type !== 'expense');
+  $('ceKindBar').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ceKind === (catExp.kind || '')));
   $('ceModeToggle').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.ceMode === catExp.mode));
   const m = catExp.mode;
   $('cePeriodCtl').classList.toggle('hidden', m === 'all');
@@ -5254,7 +5324,9 @@ function renderCatExplorer(){
     if (!c0 || c0.type !== catExp.type){ catExp.catId = null; $('ceSearch').value = ''; $('ceSearch').dataset.picked = ''; $('ceClearCat').classList.add('hidden'); }
   }
   const p = cePeriod();
-  const typeAll = state.transactions.filter(t => t.type === catExp.type);
+  const kindOn = catExp.type === 'expense' && catExp.kind;
+  const typeAllRaw = state.transactions.filter(t => t.type === catExp.type);
+  const typeAll = kindOn ? typeAllRaw.filter(t => txKind(t) === catExp.kind) : typeAllRaw;
   const scopeIds = ceScopeIds();
   const cat = catExp.catId ? categoryById(catExp.catId) : null;
   const kids = cat && !cat.parentId ? ceChildren(cat.id) : [];
@@ -5268,9 +5340,10 @@ function renderCatExplorer(){
   const typeTotalPeriod = ceSumTx(typeInPeriod);
 
   // --- cabeçalho
+  const kindLbl = kindOn ? (catExp.kind === 'none' ? 'sem tipo' : KINDS[catExp.kind].label.toLowerCase()) : '';
   const title = cat ? categoryDisplayName(cat) : `Todas as categorias de ${isExp ? 'despesa' : 'receita'}`;
   const share = typeTotalPeriod > 0 ? (total / typeTotalPeriod) * 100 : 0;
-  const subTxt = [isExp ? 'Despesas' : 'Receitas', p.label];
+  const subTxt = [isExp ? (kindOn ? 'Despesas · ' + kindLbl : 'Despesas') : 'Receitas', p.label];
   if (cat && typeTotalPeriod > 0) subTxt.push(`${share.toFixed(1).replace('.', ',')}% de todas as ${isExp ? 'despesas' : 'receitas'} do período`);
   let headAct = '';
   if (cat && cat.parentId && categoryById(cat.parentId)) headAct = `<button type="button" class="btn btn-sm btn-ghost ce-head-act" data-ce-pick="${cat.parentId}">Ver ${escapeHtml(categoryById(cat.parentId).name)} completa</button>`;
@@ -5302,10 +5375,28 @@ function renderCatExplorer(){
     <div class="card kpi"><div class="label">Maior lançamento</div><div class="value num">${biggest ? fmtBRL(biggest.value) : fmtBRL(0)}</div><div class="delta ce-kpi-note" style="color:var(--text-faint); font-weight:500;">${biggest ? escapeHtml((biggest.description || categoryDisplayName(categoryById(biggest.categoryId))) + ' · ' + fmtDate(biggest.date)) : '&nbsp;'}</div></div>
   </div>`;
 
+  // --- painel "para onde vai o dinheiro" (Essencial / Estilo de vida / Futuro)
+  let kindCard = '';
+  if (isExp && !cat){
+    const allExp = typeAllRaw.filter(t => ceInRange(t, p));
+    const sums = { essential: 0, lifestyle: 0, future: 0, none: 0 };
+    allExp.forEach(t => { sums[txKind(t)] += Number(t.value); });
+    const grand = sums.essential + sums.lifestyle + sums.future + sums.none;
+    if (grand > 0){
+      const pct = (v) => (v / grand) * 100, fp = (v) => pct(v).toFixed(0) + '%';
+      const keys = KIND_ORDER.concat(['none']).filter(k => sums[k] > 0);
+      kindCard = `<div class="card kind-card"><h4 style="margin:0 0 2px;">Para onde vai o seu dinheiro</h4>
+        <p style="color:var(--text-dim); font-size:12.5px; margin:0;">${escapeHtml(p.label)} · ${fmtBRL(grand)} em despesas. Toque numa parte para filtrar.</p>
+        <div class="kind-bar ${kindOn ? 'has-sel' : ''}">${keys.map(k => `<button type="button" data-ce-kind="${k}" class="${catExp.kind === k ? 'on' : ''}" style="flex:${sums[k]}; --kc:${k === 'none' ? 'var(--text-faint)' : KINDS[k].color};" aria-label="${k === 'none' ? 'Sem tipo' : KINDS[k].label}: ${fp(sums[k])}" title="${k === 'none' ? 'Sem tipo' : KINDS[k].label} · ${fp(sums[k])}"></button>`).join('')}</div>
+        <div class="kind-rows">${KIND_ORDER.concat(['none']).filter(k => k !== 'none' || sums.none > 0).map(k => `<button type="button" class="kind-row" data-ce-kind="${k}" style="--kc:${k === 'none' ? 'var(--text-faint)' : KINDS[k].color};"><i></i><span class="kr-n">${k === 'none' ? 'Sem tipo' : KINDS[k].label}<small>${k === 'none' ? 'ainda não classificado' : 'referência ' + KINDS[k].ref + '%'}</small></span><span class="kr-v">${fmtBRL(sums[k])}</span><span class="kr-p">${fp(sums[k])}</span></button>`).join('')}</div>
+        <div class="kind-note">${sums.none / grand > 0.25 ? 'Boa parte dos gastos ainda está sem tipo. Defina o tipo padrão em <b>Contas &amp; Categorias</b> ou marque direto ao lançar. ' : ''}A referência 50 / 30 / 20 é só um ponto de partida: 50% para o essencial, 30% para o estilo de vida e 20% para o futuro.</div></div>`;
+    }
+  }
+
   // --- sem dados
   if (!inPeriod.length){
     const noneEver = !scoped.length;
-    $('ceResults').innerHTML = headHtml + kpis + `<div class="card"><div class="empty-state">${ICONS.catexplorer}<p>${noneEver
+    $('ceResults').innerHTML = headHtml + kindCard + kpis + `<div class="card"><div class="empty-state">${ICONS.catexplorer}<p>${noneEver
       ? (cat ? `Nenhum lançamento em <b>${escapeHtml(title)}</b> ainda.` : `Você ainda não tem ${isExp ? 'despesas' : 'receitas'} lançadas.`)
       : `Nenhum lançamento ${cat ? 'nessa categoria ' : ''}em <b>${escapeHtml(p.label)}</b>. Tente outro período.`}</p></div></div>`;
     ceWireResults();
@@ -5348,7 +5439,7 @@ function renderCatExplorer(){
     <div style="overflow-x:auto;"><div id="ceListWrap"></div></div>
     <div id="cePag" style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:14px;"></div>
   </div></details>`;
-  $('ceResults').innerHTML = headHtml + kpis + breakdown + chartHtml + listHtml;
+  $('ceResults').innerHTML = headHtml + kpis + kindCard + breakdown + chartHtml + listHtml;
   $('ceSort').value = catExp.sort;
   if (showChart) ceDrawChart(inPeriod, p, cat, kids);
   ceRenderList();
@@ -5428,10 +5519,13 @@ function ceWireResults(){
 /* ---- Eventos fixos (controles que ficam sempre na tela) ---- */
 $('ceTypeToggle').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-ce-type]'); if (!b || b.dataset.ceType === catExp.type) return;
-  catExp.type = b.dataset.ceType; catExp.catId = null; catExp.page = 1; catExp.txQ = ''; catExp.expanded = {};
+  catExp.type = b.dataset.ceType; catExp.kind = ''; catExp.catId = null; catExp.page = 1; catExp.txQ = ''; catExp.expanded = {};
   $('ceSearch').value = ''; $('ceSearch').dataset.picked = ''; ceCloseSuggest();
   renderCatExplorer();
 });
+function ceSetKind(k){ catExp.kind = (catExp.kind === k && k !== '') ? '' : k; catExp.page = 1; renderCatExplorer(); }
+$('ceKindBar').addEventListener('click', (e) => { const b = e.target.closest('[data-ce-kind]'); if (b) { catExp.kind = b.dataset.ceKind; catExp.page = 1; renderCatExplorer(); } });
+$('ceResults').addEventListener('click', (e) => { const b = e.target.closest('.kind-card [data-ce-kind]'); if (b) ceSetKind(b.dataset.ceKind); });
 $('ceModeToggle').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-ce-mode]'); if (!b) return;
   catExp.mode = b.dataset.ceMode; catExp.page = 1; renderCatExplorer();
@@ -7269,12 +7363,13 @@ function renderTransactions(){
   renderPendingSplits();
   populateTxFilters();
   const search = ($('txSearch').value || '').toLowerCase();
-  const fType = $('txFilterType').value, fCat = $('txFilterCategory').value, fAcc = $('txFilterAccount').value, fGrp = $('txFilterGroup').value;
+  const fType = $('txFilterType').value, fCat = $('txFilterCategory').value, fAcc = $('txFilterAccount').value, fGrp = $('txFilterGroup').value, fKind = $('txFilterKind').value;
   const fFrom = $('txFilterFrom').value, fTo = $('txFilterTo').value;
   let list = [...state.transactions].sort((a,b) => (b.date+b.id).localeCompare(a.date+a.id));
   list = list.filter(t => {
     if (fType && t.type !== fType) return false;
     if (fCat && t.categoryId !== fCat) return false;
+    if (fKind && txKind(t) !== fKind) return false;
     if (fAcc && t.accountId !== fAcc && t.toAccountId !== fAcc) return false;
     if (fGrp && !(t.tagId && tagIdsInScope(fGrp).includes(t.tagId))) return false;
     if (fFrom && t.date < fFrom) return false;
@@ -7341,7 +7436,7 @@ function renderTransactions(){
 /* Filtros avançados escondidos atrás do botão "Filtros" */
 (function(){
   const bar = $('txFiltersToggle').closest('.table-toolbar');
-  const ids = ['txFilterCategory','txFilterAccount','txFilterGroup','txFilterFrom','txFilterTo'];
+  const ids = ['txFilterCategory','txFilterKind','txFilterAccount','txFilterGroup','txFilterFrom','txFilterTo'];
   const count = () => ids.filter(i => $(i) && $(i).value).length;
   function sync(){
     const n = count(), b = $('txFiltersBadge');
@@ -7355,11 +7450,11 @@ function renderTransactions(){
   setInterval(sync, 1500);
 })();
 $('txFilterClearBtn').addEventListener('click', () => {
-  $('txSearch').value = ''; $('txFilterType').value = ''; $('txFilterCategory').value = '';
+  $('txSearch').value = ''; $('txFilterType').value = ''; $('txFilterCategory').value = ''; $('txFilterKind').value = '';
   $('txFilterAccount').value = ''; $('txFilterGroup').value = ''; $('txFilterFrom').value = ''; $('txFilterTo').value = '';
   txCurrentPage = 1; renderTransactions();
 });
-['txSearch','txFilterType','txFilterCategory','txFilterAccount','txFilterGroup','txFilterFrom','txFilterTo'].forEach(id => {
+['txSearch','txFilterType','txFilterCategory','txFilterKind','txFilterAccount','txFilterGroup','txFilterFrom','txFilterTo'].forEach(id => {
   $(id).addEventListener('input', () => { txCurrentPage = 1; renderTransactions(); });
   $(id).addEventListener('change', () => { txCurrentPage = 1; renderTransactions(); });
 });
@@ -10725,6 +10820,8 @@ function openTransactionModal(id, prefill){
   const src = editing || prefill || null;
   let type = src ? src.type : 'expense';
   let categoryManuallyPicked = !!editing;
+  let kindSel = null, kindManual = false;
+  if (editing && editing.type === 'expense'){ const k0 = txKind(editing); kindSel = KINDS[k0] ? k0 : null; kindManual = !!editing.kind; }
   let receiptData = editing ? (editing.receiptData || null) : null;
 
   function categoryOptions(t){
@@ -10776,6 +10873,13 @@ function openTransactionModal(id, prefill){
               <button type="button" class="btn btn-ghost btn-sm" id="fCatNewCancelBtn">Cancelar</button>
             </div>
           </div>
+        </div>
+        <div class="field" id="fKindWrap">
+          <label>Tipo do gasto <small>(opcional)</small></label>
+          <div class="kind-seg" id="fKindSeg" role="radiogroup" aria-label="Tipo do gasto">
+            ${KIND_ORDER.map(k => `<button type="button" role="radio" aria-checked="false" data-kind="${k}" style="--kc:${KINDS[k].color}"><i style="background:${KINDS[k].color}"></i>${KINDS[k].label}</button>`).join('')}
+          </div>
+          <div class="kind-hint" id="fKindHint"></div>
         </div>
         <div class="txm-row" id="fPayWrap">
           <div class="field"><label>Forma de pagamento</label><div class="pay-method-grid" id="fPayMethodGrid"></div></div>
@@ -10873,6 +10977,7 @@ function openTransactionModal(id, prefill){
       const hint = root.querySelector('#categorySuggestHint');
       if (suggestion){
         root.querySelector('#fCat').value = suggestion.categoryId;
+        kindRefresh();
         hint.textContent = `Categoria sugerida com base no histórico: ${categoryDisplayName(categoryById(suggestion.categoryId))}.`;
         hint.classList.remove('hidden');
       } else {
@@ -10880,7 +10985,7 @@ function openTransactionModal(id, prefill){
       }
     });
   }
-  root.querySelector('#fCat').addEventListener('change', () => { categoryManuallyPicked = true; });
+  root.querySelector('#fCat').addEventListener('change', () => { categoryManuallyPicked = true; kindRefresh(); });
   root.querySelector('#fSplitCheck').addEventListener('change', (e) => { root.querySelector('#fSplitFields').classList.toggle('hidden', !e.target.checked); });
   if (editing && editing.splitWith) root.querySelector('#fSplitFields').classList.remove('hidden');
 
@@ -10935,7 +11040,22 @@ function openTransactionModal(id, prefill){
     if (src && src.tagId) root.querySelector('#fGroup').value = src.tagId;
     renderPayMethodGrid(type);
     syncPaymentFields();
+    kindRefresh();
   }
+  function kindRefresh(){
+    const wrap = root.querySelector('#fKindWrap'); if (!wrap) return;
+    wrap.classList.toggle('hidden', type !== 'expense');
+    if (type !== 'expense') return;
+    const def = catKind(categoryById(root.querySelector('#fCat').value));
+    if (!kindManual) kindSel = def;
+    root.querySelectorAll('#fKindSeg button').forEach(b => { const on = b.dataset.kind === kindSel; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    let h = kindSel ? KINDS[kindSel].hint : 'Toque em um tipo para classificar este gasto. Se preferir, deixe sem tipo.';
+    if (kindManual && def && kindSel !== def) h += ' Padrão desta categoria: ' + KINDS[def].label + '.';
+    root.querySelector('#fKindHint').textContent = h;
+  }
+  root.querySelectorAll('#fKindSeg button').forEach(b => b.addEventListener('click', () => {
+    kindManual = true; kindSel = kindSel === b.dataset.kind ? null : b.dataset.kind; kindRefresh();
+  }));
 
   /* ---- Criar novo grupo sem sair da tela de transação ---- */
   let quickGroupColor = CAT_PALETTE[0];
@@ -10976,7 +11096,7 @@ function openTransactionModal(id, prefill){
 
   // Criar categoria nova sem sair do formulário de transação
   wireInlineNewCategory(root, 'fCat', () => type === 'transfer' ? 'expense' : type, {
-    onCreated: () => { categoryManuallyPicked = true; }
+    onCreated: () => { categoryManuallyPicked = true; kindRefresh(); }
   });
   root.querySelector('[data-action="close"]').addEventListener('click', closeModal);
   root.querySelector('[data-action="cancel"]').addEventListener('click', closeModal);
@@ -11010,7 +11130,12 @@ function openTransactionModal(id, prefill){
       payload.splitWith = null; payload.splitAmount = null; payload.splitSettled = false;
     }
     const installments = type === 'expense' && !editing ? Math.max(1, Math.min(48, Number(root.querySelector('#fInstallments').value) || 1)) : 1;
+    if (type === 'expense'){
+      const def = catKind(categoryById(payload.categoryId)) || null, sel = kindSel || null;
+      if (sel !== def) payload.kind = sel || 'none';
+    }
     if (editing){
+      delete editing.kind;
       Object.assign(editing, payload);
     } else if (installments > 1) {
       const groupId = uid();
@@ -12004,6 +12129,10 @@ function openCategoryModal(id){
       <div class="field"><label>Categoria-pai (opcional)</label><select id="fParent"><option value="">Nenhuma — categoria principal</option>${parentOptions(type)}</select>
         <div class="horizon-hint">Use para criar uma subcategoria (ex: Alimentação › Mercado).</div>
       </div>
+      <div class="field" id="fKindField" ${type==='expense'?'':'hidden'}><label>Tipo de gasto padrão</label>
+        <select id="fKind"><option value="">Automático (pelo nome)</option>${KIND_ORDER.map(k => `<option value="${k}" ${editing&&editing.kind===k?'selected':''}>${KINDS[k].label}</option>`).join('')}<option value="none" ${editing&&editing.kind==='none'?'selected':''}>Sem tipo</option></select>
+        <div class="horizon-hint">Já vem marcado nas novas transações dessa categoria. Em cada gasto você ainda pode mudar.</div>
+      </div>
       <div class="field"><label>Ícone</label>
         <div class="ipk-bar">
           <span id="ipkPreview" class="cat-ico cat-ico-lg" style="--cat:${selColor}"></span>
@@ -12032,6 +12161,7 @@ function openCategoryModal(id){
     type = btn.dataset.type;
     root.querySelectorAll('#catTypeToggle button').forEach(b => b.classList.toggle('active', b===btn));
     root.querySelector('#fParent').innerHTML = '<option value="">Nenhuma — categoria principal</option>' + parentOptions(type);
+    root.querySelector('#fKindField').hidden = type !== 'expense';
     autoRefresh();
   }));
   const panel = root.querySelector('#ipkPanel'), toggle = root.querySelector('#ipkToggle');
@@ -12062,6 +12192,9 @@ function openCategoryModal(id){
     if (!name){ showToast('Informe um nome para a categoria.'); return; }
     const parentId = root.querySelector('#fParent').value || null;
     const payload = { name, type, color: selColor, parentId, icon: iconKey, iconAuto };
+    const kv = root.querySelector('#fKind').value;
+    if (type === 'expense' && kv) payload.kind = kv;
+    if (editing && !payload.kind) delete editing.kind;
     if (editing) Object.assign(editing, payload);
     else state.categories.push({ id: uid(), ...payload });
     mutate(); closeModal(); renderAccountsAndCategories(); showToast(editing?'Categoria atualizada.':'Categoria adicionada.');
@@ -12781,6 +12914,12 @@ const TOUR_STEPS = [
     view: 'catexplorer', target: '[data-nav="catexplorer"]', title: 'Por Categoria',
     body: `Escolha uma categoria e veja <b>quanto entrou ou saiu nela</b> — em todo o histórico ou num ano, mês, dia ou período que você definir. A tela mostra o total, o maior lançamento, a divisão em subcategorias, a evolução ao longo do tempo e a lista dos lançamentos.`,
     example: `Pesquise "Alimentação" e escolha "Mês" para ver exatamente quanto foi gasto com comida neste mês.`,
+  },
+  {
+    view: 'catexplorer', target: '#ceKindBar', title: 'Tipo do gasto',
+    body: `Cada despesa pode ser classificada como <b>Essencial</b> (o que você precisa), <b>Estilo de vida</b> (o que dá pra ajustar) ou <b>Futuro</b> (investir, guardar, quitar dívidas). Ao lançar, o tipo já vem marcado pela categoria e você muda se quiser. Aqui você filtra a tela só por um tipo e vê a divisão do mês.`,
+    example: `Toque em <b>Estilo de vida</b> para ver só o que foi lazer, delivery e compras — e quanto isso pesa nas suas despesas.`,
+    missingNote: `o filtro de tipo aparece na aba <b>Despesas</b> desta tela.`,
   },
   {
     view: 'cards', target: '[data-nav="cards"]', title: 'Cartões',
