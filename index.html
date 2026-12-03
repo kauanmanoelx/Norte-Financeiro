@@ -641,6 +641,97 @@ body.readonly-mode .qe-desk{display:none !important;}
 .nt-tile-i{flex:none; width:46px; height:46px; border-radius:14px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center;} .nt-tile-i .nt-i{width:23px; height:23px;}
 .nt-tile-t{display:flex; flex-direction:column; gap:3px;} .nt-tile-t b{font-size:15px;} .nt-tile-t small{font-size:12.5px; color:var(--text-faint); line-height:1.4;}
 
+/* ======================= NOTAS & LEMBRETES — visual novo + tarefas do dia ======================= */
+.tk-tabs{display:flex; gap:4px; padding:4px; margin:0 0 16px; max-width:560px; border-radius:18px; background:var(--surface); border:1px solid color-mix(in srgb, var(--accent) 16%, var(--border-soft));}
+.tk-tab{flex:1; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 8px; border-radius:14px; border:1px solid transparent; background:transparent; color:var(--text-dim); font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);}
+.tk-tab:hover{color:var(--text);}
+.tk-tab.on{background:color-mix(in srgb, var(--accent) 15%, transparent); border-color:color-mix(in srgb, var(--accent) 65%, transparent); color:var(--text);}
+.tk-tab b{min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:var(--accent); color:var(--accent-ink); font-size:11px; display:inline-flex; align-items:center; justify-content:center;}
+#view-notes[data-tab="today"] .nt-top, #view-notes[data-tab="today"] .nt-chips, #view-notes[data-tab="today"] #vaultBanner, #view-notes[data-tab="today"] #notesGrid{display:none !important;}
+#view-notes[data-tab="reminders"] .nt-chips{display:none;}
+#view-notes:not([data-tab="today"]) #tkToday{display:none;}
+/* cartões de notas mais nobres */
+.nt-card{background:linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 86%, var(--bg))); border-color:color-mix(in srgb, var(--accent) 13%, var(--border-soft)); border-width:1px; border-radius:20px;}
+.nt-card.has-color{background:color-mix(in srgb, var(--nc) 15%, var(--surface));}
+.nt-card.pinned{border-color:color-mix(in srgb, var(--accent) 55%, var(--border-soft)); box-shadow:0 14px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent);}
+.nt-head h4{font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1.2; letter-spacing:.005em;}
+.nt-sec{color:var(--accent); letter-spacing:.14em;}
+.nt-chip{border-width:1px;} .nt-chip.on{background:color-mix(in srgb, var(--accent) 15%, transparent); color:var(--text); border-color:color-mix(in srgb, var(--accent) 65%, transparent);}
+.nt-search input{border-width:1px; border-radius:16px;}
+.nt-prog i{background:linear-gradient(90deg, var(--accent-deep), var(--accent-hover));}
+/* aba Hoje */
+.tk-pane{max-width:720px; margin:0; padding-bottom:30px;}
+.tk-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.tk-date{font-size:11.5px; font-weight:700; letter-spacing:.16em; color:var(--accent);}
+.tk-title{margin:2px 0 0; font-family:var(--font-display); font-weight:400; font-size:38px; line-height:1.05;}
+.tk-lvl{flex:none; display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:99px; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--text); font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
+.tk-lvl .nt-i{width:16px; height:16px; color:#F08A3C;} .tk-lvl small{font-size:12px; font-weight:600; color:var(--text-dim);}
+.tk-daynav{display:flex; align-items:center; gap:8px; margin-bottom:14px;}
+.tk-dn{width:36px; height:36px; border-radius:12px; border:1px solid var(--border-soft); background:var(--surface); color:var(--text-dim); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;} .tk-dn:hover{color:var(--accent); border-color:var(--accent);} .tk-dn .nt-i{width:17px; height:17px;}
+.tk-dlabel{font-size:14px; font-weight:700; min-width:90px; text-align:center;}
+.tk-back{margin-left:auto; border:0; background:transparent; color:var(--accent); font:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:6px 8px;}
+.tk-card{border-radius:24px; padding:18px; background:linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 84%, var(--bg))); border:1px solid color-mix(in srgb, var(--accent) 22%, var(--border-soft)); box-shadow:0 18px 40px -26px rgba(0,0,0,.6);}
+.tk-prog{display:flex; align-items:center; gap:18px;}
+.tk-ring{position:relative; width:92px; height:92px; flex:none;} .tk-ring svg{width:92px; height:92px; transform:rotate(-90deg);}
+.tk-ring circle{fill:none; stroke-width:7; stroke-linecap:round;} .tk-ring .bg{stroke:color-mix(in srgb, var(--text) 10%, transparent);} .tk-ring .fg{stroke:url(#tkGold); transition:stroke-dashoffset .6s var(--ease);}
+.tk-ring b{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:400; font-size:28px;}
+.tk-ptxt{min-width:0; display:flex; flex-direction:column; gap:4px;} .tk-ptxt b{font-family:var(--font-display); font-weight:400; font-size:25px; line-height:1.1;} .tk-ptxt span{font-size:13.5px; color:var(--text-dim); line-height:1.45;}
+.tk-xp{margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft);}
+.tk-xp-row{display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--text-dim); letter-spacing:.04em;} .tk-xp-row em{font-style:normal; color:var(--accent);}
+.tk-bar{height:6px; border-radius:99px; background:color-mix(in srgb, var(--text) 10%, transparent); margin-top:8px; overflow:hidden;} .tk-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--accent-deep), var(--accent-hover)); transition:width .5s var(--ease);}
+.tk-sec{display:flex; align-items:center; justify-content:space-between; margin:20px 4px 10px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint);}
+.tk-sec.late{color:#E5645A;} .tk-sec .lnk{border:0; background:transparent; color:var(--accent); font:inherit; font-size:12px; font-weight:700; letter-spacing:.02em; text-transform:none; cursor:pointer; padding:2px 4px;}
+.tk-habits{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none;} .tk-habits::-webkit-scrollbar{display:none;}
+.tk-hab{flex:none; display:inline-flex; align-items:center; border-radius:99px; border:1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background:color-mix(in srgb, var(--accent) 7%, transparent); overflow:hidden;}
+.tk-hab button{border:0; background:transparent; color:var(--text); font:inherit; font-size:13px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:9px 6px 9px 13px;}
+.tk-hab button.x{padding:9px 11px 9px 4px; color:var(--text-faint); font-size:15px; line-height:1;} .tk-hab button.x:hover{color:var(--text);}
+.tk-hab .nt-i{width:15px; height:15px; color:var(--accent);} .tk-hab small{color:var(--text-faint); font-weight:600; font-size:11.5px;}
+.tk-filters{display:flex; gap:8px; margin:18px 0 0; overflow-x:auto; scrollbar-width:none;} .tk-filters::-webkit-scrollbar{display:none;}
+.tk-fl{flex:none; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:99px; border:1px solid var(--border-soft); background:var(--surface); color:var(--text-dim); font:inherit; font-size:13px; font-weight:600; cursor:pointer;} .tk-fl i{width:8px; height:8px; border-radius:50%;}
+.tk-fl.on{background:color-mix(in srgb, var(--accent) 15%, transparent); border-color:color-mix(in srgb, var(--accent) 65%, transparent); color:var(--text);}
+.tk-list{display:flex; flex-direction:column; gap:10px;}
+.tk-task{position:relative; display:flex; align-items:center; gap:13px; padding:13px 14px 13px 16px; border-radius:18px; background:var(--surface); border:1px solid var(--border-soft); overflow:hidden; transition:opacity .25s var(--ease), transform .2s var(--ease);}
+.tk-task::before{content:''; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:0 3px 3px 0; background:var(--pc);}
+.tk-task.late{border-color:color-mix(in srgb, #E5645A 40%, var(--border-soft)); background:color-mix(in srgb, #E5645A 6%, var(--surface));}
+.tk-chk{flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--pc); background:transparent; color:transparent; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:background .2s var(--ease), transform .15s var(--ease);}
+.tk-chk:active{transform:scale(.88);} .tk-chk .nt-i{width:16px; height:16px; stroke-width:3.2;}
+.tk-task.done .tk-chk{background:var(--pc); color:#fff;} .tk-task.done .tk-tt{text-decoration:line-through; opacity:.5;} .tk-task.done .tk-tm{opacity:.5;}
+.tk-tbody{flex:1; min-width:0; cursor:pointer;} .tk-tt{font-size:15.5px; font-weight:600; line-height:1.35; overflow-wrap:anywhere;}
+.tk-tm{display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:4px; font-size:12.5px; color:var(--text-dim);} .tk-tm span{display:inline-flex; align-items:center; gap:5px;} .tk-tm .nt-i{width:13px; height:13px;} .tk-tm .late{color:#E5645A; font-weight:700;}
+.tk-tm .pd{width:7px; height:7px; border-radius:50%; background:var(--pc); display:inline-block;}
+.tk-empty{display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:34px 20px; border-radius:22px; border:1.5px dashed var(--border); color:var(--text-dim); margin-top:16px;} .tk-empty .nt-i{width:38px; height:38px; color:var(--accent);} .tk-empty h3{margin:0; font-family:var(--font-display); font-weight:400; font-size:24px; color:var(--text);} .tk-empty p{margin:0; font-size:13.5px; max-width:340px; line-height:1.5;}
+.tk-add{margin-top:22px; width:100%; justify-content:center; padding-top:15px; padding-bottom:15px;}
+/* folha de nova tarefa */
+.tk-f{margin-bottom:18px;} .tk-f > label{display:block; font-size:11.5px; font-weight:700; letter-spacing:.12em; color:var(--text-faint); margin-bottom:9px;}
+.tk-f input[type=text], .tk-f input[type=date], .tk-f input[type=time]{width:100%; box-sizing:border-box; padding:13px 15px; border-radius:14px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); background:var(--bg); color:var(--text); font:inherit; font-size:15px; outline:none;}
+.tk-f input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+html[data-theme="dark"] .tk-f input[type=date], html[data-theme="dark"] .tk-f input[type=time]{color-scheme:dark;}
+.tk-seg{display:flex; gap:8px;} .tk-seg button{flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 0; border-radius:13px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-dim); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;} .tk-seg button i{width:8px; height:8px; border-radius:50%; background:var(--c);}
+.tk-seg button.on{border-color:var(--c); background:color-mix(in srgb, var(--c) 16%, transparent); color:var(--text);}
+.tk-pills{display:flex; flex-wrap:wrap; gap:8px;} .tk-pills button{padding:10px 14px; border-radius:13px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-dim); font:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+.tk-pills button.on{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--text);}
+.tk-row2{display:flex; gap:10px;} .tk-row2 > *{flex:1; min-width:0;}
+.tk-hint{margin:10px 0 0; font-size:12px; color:var(--text-faint); line-height:1.5;}
+.tk-prev{display:flex; gap:11px; align-items:center; padding:11px 13px; border-radius:16px; background:var(--surface-2); border:1px solid var(--border-soft); margin-bottom:6px;} .tk-prev-i{flex:none; width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--accent-hover),var(--accent-deep)); color:var(--accent-ink); display:grid; place-items:center; font-family:var(--font-display); font-size:19px;} .tk-prev b{display:block; font-size:13.5px;} .tk-prev span{font-size:12px; color:var(--text-dim);}
+/* jornada / conquistas */
+.tk-jr{text-align:center; padding:4px 0 6px;} .tk-jr .big{font-family:var(--font-display); font-size:40px; line-height:1;} .tk-jr .sub{font-size:13px; color:var(--text-dim); margin-top:4px;}
+.tk-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0;} .tk-stat{padding:12px 6px; border-radius:16px; background:var(--surface-2); text-align:center;} .tk-stat b{display:block; font-family:var(--font-display); font-weight:400; font-size:26px;} .tk-stat span{font-size:11.5px; color:var(--text-dim);}
+.tk-week{display:flex; justify-content:space-between; gap:6px; margin:6px 0 4px;} .tk-wd{flex:1; text-align:center; font-size:11px; color:var(--text-faint); font-weight:700;} .tk-wd i{display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:1; max-width:40px; margin:6px auto 0; border-radius:50%; border:1.5px solid var(--border); color:transparent;} .tk-wd i.p{background:linear-gradient(135deg,var(--accent-hover),var(--accent-deep)); border-color:var(--accent); color:var(--accent-ink);} .tk-wd i.s{border-color:var(--accent);} .tk-wd i .nt-i{width:16px; height:16px; stroke-width:3;}
+.tk-ach{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;} .tk-a{display:flex; gap:10px; align-items:center; padding:11px 12px; border-radius:16px; border:1px solid var(--border-soft); background:var(--surface-2); opacity:.5;} .tk-a.ok{opacity:1; border-color:color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 8%, var(--surface-2));}
+.tk-a-i{flex:none; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:var(--surface); color:var(--text-faint);} .tk-a.ok .tk-a-i{background:linear-gradient(135deg,var(--accent-hover),var(--accent-deep)); color:var(--accent-ink);} .tk-a-i .nt-i{width:19px; height:19px;}
+.tk-a b{display:block; font-size:13px; line-height:1.25;} .tk-a small{display:block; font-size:11.5px; color:var(--text-dim); line-height:1.3; margin-top:1px;}
+@media(max-width:420px){ .tk-ach{grid-template-columns:1fr;} .tk-title{font-size:33px;} }
+/* celebração */
+.tk-cele{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.6); animation:tkFade .25s ease both;}
+.tk-cele-c{position:relative; width:min(340px, 88vw); padding:28px 22px 22px; border-radius:28px; text-align:center; background:linear-gradient(180deg, var(--surface), var(--bg-elev)); border:1px solid var(--accent); box-shadow:0 30px 80px -20px color-mix(in srgb, var(--accent) 50%, transparent); animation:tkPop .45s cubic-bezier(.2,1.3,.4,1) both; overflow:hidden;}
+.tk-cele-i{width:68px; height:68px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent-hover),var(--accent-deep)); color:var(--accent-ink);} .tk-cele-i .nt-i{width:34px; height:34px;}
+.tk-cele h3{margin:0; font-family:var(--font-display); font-weight:400; font-size:32px;} .tk-cele p{margin:8px 0 0; font-size:14px; color:var(--text-dim); line-height:1.5;} .tk-cele .lines{margin:12px 0 0; display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700; color:var(--accent);}
+.tk-cele .btn{margin-top:18px; width:100%; justify-content:center;}
+.tk-conf{position:absolute; top:-10px; width:8px; height:14px; border-radius:2px; opacity:0; animation:tkFall 2.4s ease-in forwards;}
+@keyframes tkFall{0%{transform:translateY(0) rotate(0); opacity:1;} 100%{transform:translateY(460px) rotate(540deg); opacity:0;}}
+@keyframes tkPop{from{transform:scale(.7); opacity:0;} to{transform:none; opacity:1;}} @keyframes tkFade{from{opacity:0;} to{opacity:1;}}
+@media (prefers-reduced-motion:reduce){ .tk-conf{display:none;} .tk-cele-c{animation:none;} }
+
 /* ======================= NOTAS — editor ======================= */
 body.ne-open{overflow:hidden;}
 .ne{position:fixed; left:0; right:0; top:0; height:100%; z-index:45; background:var(--scrim); display:flex; justify-content:center;}
@@ -2600,7 +2691,9 @@ html[data-theme="light"] .sim-hero .sim-hero-v{background:linear-gradient(180deg
       </section>
 
       <!-- NOTAS & LEMBRETES -->
-      <section class="view" id="view-notes">
+      <section class="view" id="view-notes" data-tab="today">
+        <div class="tk-tabs" id="tkTabs" role="tablist" aria-label="Notas e lembretes"></div>
+        <div class="tk-pane" id="tkToday"></div>
         <div class="nt-top">
           <div class="nt-search"><svg class="nt-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="noteSearch" placeholder="Buscar nas notas…" autocomplete="off" aria-label="Buscar nas notas"></div>
           <div class="nt-tools">
@@ -3432,6 +3525,8 @@ function defaultState(){
     tags: [],
     notes: [],
     noteLabels: [],
+    tasks: [],
+    taskMeta: { celebrated: {}, hidden: [], ach: {} },
     privateVault: null,
     achievements: [],
     aiChatMessages: [],
@@ -3932,6 +4027,8 @@ function ensureIntegrity(){
   state.transactions.forEach(t => { if (t.tagId === undefined) t.tagId = null; });
   state.notes = state.notes || [];
   state.noteLabels = state.noteLabels || [];
+  if (!Array.isArray(state.tasks)) state.tasks = [];
+  if (!state.taskMeta || typeof state.taskMeta !== 'object') state.taskMeta = { celebrated: {}, hidden: [], ach: {} };
   state.privateVault = state.privateVault || null;
   state.achievements = state.achievements || [];
   if (state.pet === undefined) state.pet = null;
@@ -4286,7 +4383,7 @@ function pendingReminderCount(){
 function renderNav(){
   const wrap = $('navList');
   wrap.innerHTML = NAV_ITEMS.map(item => {
-    const badge = item.id === 'fixedbills' ? pendingFixedBillsCount() : item.id === 'notes' ? pendingReminderCount() : item.id === 'cards' ? cardsDueSoonCount() : item.id === 'payables' ? overduePayablesCount() : 0;
+    const badge = item.id === 'fixedbills' ? pendingFixedBillsCount() : item.id === 'notes' ? pendingReminderCount() + tkOverdueCount() : item.id === 'cards' ? cardsDueSoonCount() : item.id === 'payables' ? overduePayablesCount() : 0;
     return `<div class="nav-item ${currentView===item.id?'active':''}" data-nav="${item.id}">
       ${ICONS[item.id]}<span>${item.label}</span>
       ${badge>0 ? `<span class="nav-badge">${badge}</span>` : ''}
@@ -4359,8 +4456,8 @@ function renderShortProjection(){
   const pendingBillsList = state.fixedBills.filter(b => !b.finished && isBillStarted(b) && !b.launchedMonths.includes(currentPeriodKey(b.frequency)));
   const pendingImpact = pendingBillsList.reduce((s,b) => s + (b.type === 'income' ? Number(b.value) : -Number(b.value)), 0);
   const projected = projectionBase() + pendingImpact;
-  $('projectedBalance').textContent = fmtBRL(projected);
-  $('projectedBalance').className = 'value num ' + (projected >= 0 ? '' : 'neg');
+  $('projectedBalance').textContent = heroHide ? HERO_MASK : fmtBRL(projected);
+  $('projectedBalance').className = 'value num ' + (heroHide || projected >= 0 ? '' : 'neg');
   $('projectedBalanceNote').textContent = (pendingBillsList.length
     ? `Considerando ${pendingBillsList.length} conta(s) fixa(s) ainda não lançada(s) este mês.`
     : 'Todas as contas fixas do mês já foram lançadas.');
@@ -4382,8 +4479,8 @@ function renderLongProjection(monthsAhead){
   const payablesImpact = dueItems.reduce((s,p) => s + (p.kind === 'receive' ? Number(p.value) : -Number(p.value)), 0);
   if (!recentMonths.length){
     const projected = projectionBase() + payablesImpact;
-    $('longProjectionValue').textContent = fmtBRL(projected);
-    $('longProjectionValue').className = 'value num ' + (projected >= 0 ? '' : 'neg');
+    $('longProjectionValue').textContent = heroHide ? HERO_MASK : fmtBRL(projected);
+    $('longProjectionValue').className = 'value num ' + (heroHide || projected >= 0 ? '' : 'neg');
     $('longProjectionNote').textContent = dueItems.length
       ? `Ainda sem histórico de meses suficiente — saldo atual + ${dueItems.length} item(ns) a pagar/receber previstos até lá.`
       : 'Ainda sem histórico suficiente pra projetar — mostrando o saldo atual.';
@@ -4392,9 +4489,9 @@ function renderLongProjection(monthsAhead){
   }
   const avgNet = recentMonths.reduce((s,m) => { const r = monthIncomeExpense(m); return s + (r.income - r.expense); }, 0) / recentMonths.length;
   const projected = projectionBase() + (avgNet * monthsAhead) + payablesImpact;
-  $('longProjectionValue').textContent = fmtBRL(projected);
-  $('longProjectionValue').className = 'value num ' + (projected >= 0 ? '' : 'neg');
-  $('longProjectionNote').textContent = `Baseado no resultado médio dos últimos ${recentMonths.length} mês(es) com movimentação (${fmtBRL(avgNet)}/mês)` +
+  $('longProjectionValue').textContent = heroHide ? HERO_MASK : fmtBRL(projected);
+  $('longProjectionValue').className = 'value num ' + (heroHide || projected >= 0 ? '' : 'neg');
+  $('longProjectionNote').textContent = `Baseado no resultado médio dos últimos ${recentMonths.length} mês(es) com movimentação (${heroHide ? HERO_MASK : fmtBRL(avgNet)}/mês)` +
     (dueItems.length ? ` + ${dueItems.length} item(ns) a pagar/receber previstos até lá.` : '.') + projBaseNote();
 }
 $('longProjectionToggle').addEventListener('click', (e) => {
@@ -4728,6 +4825,8 @@ function renderHeroBalance(){
     }
   }
   renderHeroAccounts();
+  // as projeções também são dados sensíveis: seguem o mesmo olhinho
+  try { renderShortProjection(); renderLongProjection(longProjectionMonths); } catch (err){}
 }
 
 function renderDashboard(){
@@ -9641,7 +9740,7 @@ function ntInsertDraw(blockId){
 /* ======================================================================
    NOTAS — lista (cartões), filtros, aviso de senha e "Nova nota"
    ====================================================================== */
-const NL = { chip: 'all', view: 'grid' };
+const NL = { chip: 'all', view: 'grid', tab: 'today', day: null, pri: 'all' };
 try { NL.view = localStorage.getItem('norte_notes_view') === 'list' ? 'list' : 'grid'; } catch (e){}
 
 function populateNoteLabelFilter(){ ntRenderChips(); }
@@ -9722,6 +9821,8 @@ function noteCardHtml(n){
   </article>`;
 }
 function renderNotes(){
+  tkRenderTabs();
+  if (NL.tab === 'today'){ renderToday(); return; }
   ntRenderChips(); renderVaultBanner();
   const grid = $('notesGrid'); if (!grid) return;
   const q = qeFold(($('noteSearch').value || '').trim());
@@ -9729,10 +9830,11 @@ function renderNotes(){
   grid.className = 'nt-grid' + (NL.view === 'list' ? ' as-list' : '');
   let list = [...state.notes];
   list = list.filter(n => {
-    if (NL.chip === 'pinned' && !n.pinned) return false;
-    if (NL.chip === 'reminder' && !(n.reminder && n.dueDate)) return false;
-    if (NL.chip === 'private' && !n.private) return false;
-    if (NL.chip.startsWith('l:') && n.labelId !== NL.chip.slice(2)) return false;
+    const chip = NL.tab === 'reminders' ? 'reminder' : NL.chip;
+    if (chip === 'pinned' && !n.pinned) return false;
+    if (chip === 'reminder' && !(n.reminder && n.dueDate)) return false;
+    if (chip === 'private' && !n.private) return false;
+    if (chip.startsWith('l:') && n.labelId !== chip.slice(2)) return false;
     if (q && !ntSearchText(n).includes(q)) return false;
     return true;
   });
@@ -9745,6 +9847,10 @@ function renderNotes(){
   if (!list.length){
     const none = !state.notes.length;
     grid.className = 'nt-grid';
+    if (NL.tab === 'reminders' && !q){
+      grid.innerHTML = `<div class="nt-emptybox">${ntIcon('bell')}<h3>Nenhum lembrete com data</h3><p>Crie uma anotação com lembrete para ser avisado no dia e na hora certos. Para tarefas do dia a dia, use a aba Hoje.</p><button type="button" class="btn btn-primary" data-action="add">${ntIcon('plus')}Criar lembrete</button></div>`;
+      return;
+    }
     grid.innerHTML = `<div class="nt-emptybox">${ntIcon(none ? 'notebook-pen' : 'target')}<h3>${none ? 'Seu bloco de notas está vazio' : 'Nenhuma nota encontrada'}</h3><p>${none ? 'Anote ideias, listas de materiais, tarefas de trabalho, desafios de dias — com texto formatado, imagens e desenhos.' : 'Tente outra busca ou outro filtro.'}</p>${none ? `<button type="button" class="btn btn-primary" data-action="add">${ntIcon('plus')}Criar primeira nota</button>` : ''}</div>`;
     return;
   }
@@ -9808,7 +9914,7 @@ function toggleChecklistItem(noteId, itemId){
   });
   grid.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('nt-card')){ e.preventDefault(); ntOpenFromList(e.target.dataset.id, false); } });
   $('noteChips').addEventListener('click', (e) => { const c = e.target.closest('[data-chip]'); if (c){ NL.chip = c.dataset.chip; renderNotes(); } });
-  $('addNoteFab').addEventListener('click', ntOpenChooser);
+  $('addNoteFab').addEventListener('click', () => { if (NL.tab === 'today') tkOpenSheet(null, NL.day || todayISO()); else ntOpenChooser(); });
   $('notesViewBtn').addEventListener('click', () => { NL.view = NL.view === 'grid' ? 'list' : 'grid'; try { localStorage.setItem('norte_notes_view', NL.view); } catch (e){} renderNotes(); });
 })();
 
@@ -9829,6 +9935,412 @@ $('soundToggleBtn').addEventListener('click', () => {
   showToast(soundEnabled ? 'Som dos lembretes ativado.' : 'Som dos lembretes desativado.');
 });
 setTimeout(updateSoundToggleIcon, 0);
+
+/* ======================================================================
+   TAREFAS DO DIA — prioridade, horário, avisos, hábitos e gamificação
+   ====================================================================== */
+const TK_PRI = { h: { label: 'Alta', color: '#E5645A', xp: 12 }, m: { label: 'Média', color: '#E0A93B', xp: 6 }, l: { label: 'Baixa', color: '#6F8FE8', xp: 2 } };
+const TK_LEVELS = [{ n: 'Bússola', xp: 0 }, { n: 'Rota', xp: 120 }, { n: 'Horizonte', xp: 320 }, { n: 'Farol', xp: 700 }, { n: 'Norte', xp: 1400 }, { n: 'Estrela Polar', xp: 2800 }];
+const TK_REM_OPTS = [[0, 'No horário'], [15, '15 min antes'], [30, '30 min antes'], [60, '1 h antes']];
+const TK_TIME_QUICK = ['09:00', '12:00', '15:00', '18:00', '21:00'];
+const TK_ICONS = {
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+};
+function tkIcon(name, cls){ return '<svg class="nt-i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (TK_ICONS[name] || NT_ICON_DATA[name] || '') + '</svg>'; }
+function tkList(){ if (!Array.isArray(state.tasks)) state.tasks = []; return state.tasks; }
+function tkMeta(){
+  const m = state.taskMeta && typeof state.taskMeta === 'object' ? state.taskMeta : (state.taskMeta = {});
+  if (!m.celebrated || typeof m.celebrated !== 'object') m.celebrated = {};
+  if (!Array.isArray(m.hidden)) m.hidden = [];
+  if (!m.ach || typeof m.ach !== 'object') m.ach = {};
+  return m;
+}
+const tkPlural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+function tkAt(t){ return t && t.date && t.time ? new Date(t.date + 'T' + t.time + ':00') : null; }
+function tkKey(title){ return qeFold(String(title || '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function tkWeekday(iso){ return new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace('-feira', ''); }
+function tkDayLabel(iso){
+  const t = todayISO();
+  if (iso === t) return 'Hoje';
+  if (iso === notifAddDays(t, 1)) return 'Amanhã';
+  if (iso === notifAddDays(t, -1)) return 'Ontem';
+  return new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
+}
+function tkIsLate(t, now){
+  if (t.done) return false;
+  const today = todayISO();
+  if (t.date < today) return true;
+  if (t.date === today && t.time) return tkAt(t) < (now || new Date());
+  return false;
+}
+function tkSort(a, b){
+  if (!!a.time !== !!b.time) return a.time ? -1 : 1;
+  if (a.time !== b.time) return a.time < b.time ? -1 : 1;
+  const w = { h: 0, m: 1, l: 2 };
+  return (w[a.pri] ?? 1) - (w[b.pri] ?? 1);
+}
+
+/* ---- Pontos, nível, sequência e conquistas (tudo calculado das tarefas) ---- */
+function tkStats(){
+  const tasks = tkList(), today = todayISO();
+  const days = {}, doneKeyDays = {};
+  let xp = 0, done = 0, high = 0, early = 0;
+  tasks.forEach(t => {
+    const d = days[t.date] || (days[t.date] = { total: 0, done: 0 });
+    d.total++;
+    if (!t.done) return;
+    d.done++; done++;
+    xp += 10 + (TK_PRI[t.pri] || TK_PRI.m).xp;
+    if (t.pri === 'h') high++;
+    const at = tkAt(t);
+    if (at && t.doneAt && new Date(t.doneAt) <= at){ xp += 5; early++; }
+    const k = tkKey(t.title); if (k) (doneKeyDays[k] = doneKeyDays[k] || new Set()).add(t.date);
+  });
+  const isPerf = (d) => days[d] && days[d].total > 0 && days[d].done === days[d].total;
+  const keys = Object.keys(days).sort();
+  let perfect = 0, best = 0, run = 0, prev = null;
+  keys.forEach(k => {
+    if (!isPerf(k)){ run = 0; prev = null; return; }
+    perfect++; xp += 25;
+    run = (prev && notifAddDays(prev, 1) === k) ? run + 1 : 1;
+    prev = k; if (run > best) best = run;
+  });
+  let streak = 0, cur = isPerf(today) ? today : notifAddDays(today, -1);
+  while (isPerf(cur)){ streak++; cur = notifAddDays(cur, -1); }
+  let li = 0; TK_LEVELS.forEach((l, i) => { if (xp >= l.xp) li = i; });
+  const lvl = TK_LEVELS[li], next = TK_LEVELS[li + 1] || null;
+  const habitMax = Object.values(doneKeyDays).reduce((m, s) => Math.max(m, s.size), 0);
+  return { xp, done, high, early, perfect, best, streak, days, isPerf, level: lvl, levelIdx: li, next, habitMax,
+    pct: next ? Math.round((xp - lvl.xp) / (next.xp - lvl.xp) * 100) : 100 };
+}
+const TK_ACH = [
+  { id: 'first', icon: 'check', name: 'Primeiro passo', desc: 'Conclua sua primeira tarefa', ok: s => s.done >= 1 },
+  { id: 'perfect1', icon: 'star', name: 'Dia perfeito', desc: 'Conclua todas as tarefas de um dia', ok: s => s.perfect >= 1 },
+  { id: 'streak3', icon: 'flame', name: 'Pegando ritmo', desc: '3 dias perfeitos seguidos', ok: s => s.best >= 3 },
+  { id: 'streak7', icon: 'flame', name: 'Semana de ouro', desc: '7 dias perfeitos seguidos', ok: s => s.best >= 7 },
+  { id: 'streak30', icon: 'trophy', name: 'Mês imbatível', desc: '30 dias perfeitos seguidos', ok: s => s.best >= 30 },
+  { id: 'done25', icon: 'target', name: 'Mão na massa', desc: '25 tarefas concluídas', ok: s => s.done >= 25 },
+  { id: 'done100', icon: 'award', name: 'Centurião', desc: '100 tarefas concluídas', ok: s => s.done >= 100 },
+  { id: 'high10', icon: 'zap', name: 'Foco no que importa', desc: '10 tarefas de prioridade alta', ok: s => s.high >= 10 },
+  { id: 'early10', icon: 'clock', name: 'Sempre no prazo', desc: '10 tarefas feitas antes do horário', ok: s => s.early >= 10 },
+  { id: 'habit7', icon: 'repeat', name: 'Hábito de ferro', desc: 'Faça a mesma tarefa em 7 dias', ok: s => s.habitMax >= 7 },
+];
+
+/* ---- Hábitos: tarefas que se repetem em vários dias viram sugestão ---- */
+function tkSuggestions(day){
+  const today = todayISO(), from = notifAddDays(today, -21), meta = tkMeta(), groups = {};
+  tkList().forEach(t => {
+    if (t.date < from) return;
+    const k = tkKey(t.title); if (!k) return;
+    const g = groups[k] || (groups[k] = { key: k, dates: new Set(), last: t, names: {} });
+    g.dates.add(t.date); g.names[t.title] = (g.names[t.title] || 0) + 1;
+    if (t.date >= g.last.date) g.last = t;
+  });
+  Object.values(groups).forEach(g => {
+    const best = Object.entries(g.names).sort((a, b) => b[1] - a[1] || (/^[A-ZÀ-Ý]/.test(b[0]) ? 1 : 0) - (/^[A-ZÀ-Ý]/.test(a[0]) ? 1 : 0))[0][0];
+    g.last = Object.assign({}, g.last, { title: best });
+  });
+  const onDay = new Set(tkList().filter(t => t.date === day).map(t => tkKey(t.title)));
+  return Object.values(groups)
+    .filter(g => g.dates.size >= 3 && !meta.hidden.includes(g.key) && !onDay.has(g.key))
+    .sort((a, b) => b.dates.size - a.dates.size || String(a.last.time || '99').localeCompare(String(b.last.time || '99')));
+}
+
+/* ---- Textos dos avisos (usados no app e no servidor) ---- */
+function tkRemText(t, m){
+  const hm = t.time;
+  const title = m === 0 ? `Chegou a hora: ${t.title}` : `${m === 60 ? 'Falta 1 h' : 'Faltam ' + m + ' min'}: ${t.title}`;
+  const body = `Prioridade ${(TK_PRI[t.pri] || TK_PRI.m).label.toLowerCase()} · até ${hm}`;
+  return { title, body };
+}
+function tkCollectReminders(st, nowMs, horizonMs){
+  const out = [];
+  ((st && st.tasks) || []).forEach(t => {
+    if (!t || t.done || !t.time || !t.date || !Array.isArray(t.rem)) return;
+    const at = tkAt(t); if (!at || isNaN(at)) return;
+    t.rem.forEach(m => {
+      const fire = at.getTime() - m * 60000;
+      if (fire < nowMs - 25 * 60000 || fire > nowMs + horizonMs) return;
+      const tx = tkRemText(t, m);
+      out.push({ key: `task|${t.id}|${m}`, at: fire, title: tx.title, body: tx.body, view: 'notes' });
+    });
+  });
+  return out;
+}
+async function tkCheckReminders(){
+  if (!state || !Array.isArray(state.tasks) || !state.tasks.length) return;
+  const now = Date.now();
+  const due = tkCollectReminders(state, now, 0).filter(r => r.at <= now);
+  if (!due.length) return;
+  const sent = await notifLoadSent();
+  let fired = 0;
+  for (const r of due){
+    if (sent[r.key]) continue;
+    await notifMarkSent(r.key);
+    norteNotify({ kind: 'reminder', title: r.title, body: r.body, tag: r.key, view: 'notes', silent: true });
+    fired++;
+  }
+  if (fired){ playReminderSound(); renderNav(); if (currentView === 'notes' && NL.tab === 'today') renderToday(); }
+}
+
+/* ---- Ações ---- */
+function tkOverdueCount(){ const n = new Date(); return tkList().filter(t => tkIsLate(t, n)).length; }
+function tkReadOnly(){ if (ntAppReadOnly()){ showToast('Modo leitura ativado — desative para alterar tarefas.'); return true; } return false; }
+function tkSnapshot(){ const s = tkStats(); return { lvl: s.levelIdx, ach: new Set(TK_ACH.filter(a => a.ok(s)).map(a => a.id)), xp: s.xp }; }
+function tkToggle(id){
+  if (tkReadOnly()) return;
+  const t = tkList().find(x => x.id === id); if (!t) return;
+  const before = tkSnapshot();
+  t.done = !t.done; t.doneAt = t.done ? new Date().toISOString() : null;
+  const meta = tkMeta();
+  const after = tkSnapshot(), s = tkStats();
+  const newAch = [];
+  if (t.done) TK_ACH.forEach(a => { if (after.ach.has(a.id) && !meta.ach[a.id]){ meta.ach[a.id] = todayISO(); newAch.push(a); } });
+  let celebrate = false;
+  if (t.done && t.date === todayISO() && s.isPerf(t.date) && !meta.celebrated[t.date]){ meta.celebrated[t.date] = true; celebrate = true; }
+  mutate(); renderToday();
+  if (!t.done) return;
+  const lines = [];
+  if (after.lvl > before.lvl) lines.push(`Novo nível: ${TK_LEVELS[after.lvl].n}!`);
+  newAch.forEach(a => lines.push(`Conquista: ${a.name}`));
+  const gain = after.xp - before.xp;
+  if (celebrate) tkCelebrate(gain, s, lines);
+  else showToast(`+${gain} XP${lines.length ? ' · ' + lines.join(' · ') : ''}`, lines.length ? 4200 : 2200);
+}
+function tkCelebrate(gain, s, lines){
+  const old = document.getElementById('tkCele'); if (old) old.remove();
+  const el = document.createElement('div'); el.className = 'tk-cele'; el.id = 'tkCele'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Dia completo');
+  const cols = ['#E0C27E', '#B98F48', '#F3E2B0', '#E5645A', '#6F8FE8'];
+  const conf = Array.from({ length: 26 }, (_, i) => `<i class="tk-conf" style="left:${Math.round(Math.random() * 100)}%; background:${cols[i % cols.length]}; animation-delay:${(Math.random() * .7).toFixed(2)}s"></i>`).join('');
+  el.innerHTML = `<div class="tk-cele-c">${conf}<div class="tk-cele-i">${tkIcon('trophy')}</div><h3>Dia completo!</h3>
+    <p>Todas as tarefas de hoje feitas. ${s.streak > 1 ? `Sequência de ${s.streak} dias.` : 'Começou uma nova sequência.'}</p>
+    <div class="lines"><span>+${gain} XP</span>${lines.map(l => `<span>${escapeHtml(l)}</span>`).join('')}</div>
+    <button type="button" class="btn btn-primary">Continuar</button></div>`;
+  const close = () => { el.remove(); };
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.btn')) close(); });
+  document.body.appendChild(el);
+  setTimeout(close, 9000);
+}
+function tkSave(data, id){
+  const list = tkList();
+  if (id){
+    const t = list.find(x => x.id === id); if (!t) return;
+    Object.assign(t, data);
+    if (t.done && !t.doneAt) t.doneAt = new Date().toISOString();
+  } else {
+    list.push(Object.assign({ id: uid(), done: false, doneAt: null, createdAt: new Date().toISOString() }, data));
+  }
+  mutate(); renderToday();
+}
+function tkAddFromHabit(g, day){
+  const l = g.last;
+  tkList().push({ id: uid(), title: l.title, date: day, time: l.time || '', pri: l.pri || 'm', rem: Array.isArray(l.rem) ? l.rem.slice() : [], done: false, doneAt: null, createdAt: new Date().toISOString() });
+}
+async function tkDelete(id){
+  if (tkReadOnly()) return;
+  const list = tkList(), idx = list.findIndex(x => x.id === id); if (idx < 0) return;
+  const [removed] = list.splice(idx, 1);
+  mutate(); renderToday();
+  showUndoToast('Tarefa excluída.', () => { tkList().splice(idx, 0, removed); mutate(); renderToday(); });
+}
+
+/* ---- Folha "Nova tarefa" ---- */
+function tkOpenSheet(id, presetDay){
+  if (tkReadOnly()) return;
+  const t = id ? tkList().find(x => x.id === id) : null;
+  const sh = { pri: t ? (t.pri || 'm') : 'm', time: t ? (t.time || '') : '18:00', rem: new Set(t ? (t.rem || []) : [30]) };
+  const day = t ? t.date : (presetDay || todayISO());
+  const priBtns = Object.entries(TK_PRI).map(([k, p]) => `<button type="button" data-p="${k}" style="--c:${p.color}" class="${sh.pri === k ? 'on' : ''}"><i></i>${p.label}</button>`).join('');
+  openModal(`<div id="tkRoot" style="display:contents"><div class="modal-head"><h3>${t ? 'Editar tarefa' : 'Nova tarefa'}</h3><button class="btn btn-icon btn-ghost" data-action="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="tkSheet">
+      <div class="tk-f"><label for="tkfTitle">O QUE PRECISA SER FEITO</label><input type="text" id="tkfTitle" maxlength="120" autocomplete="off" placeholder="Ex.: Orar e ler a Bíblia" value="${escapeHtml(t ? t.title : '')}"></div>
+      <div class="tk-f"><label>PRIORIDADE</label><div class="tk-seg" id="tkfPri">${priBtns}</div></div>
+      <div class="tk-f"><label>DIA</label><div class="tk-row2"><input type="date" id="tkfDate" value="${day}" aria-label="Dia da tarefa"></div>
+        <div class="tk-pills" style="margin-top:8px" id="tkfDay"><button type="button" data-d="0">Hoje</button><button type="button" data-d="1">Amanhã</button></div></div>
+      <div class="tk-f"><label>ATÉ QUE HORAS</label>
+        <div class="tk-pills" id="tkfTimes">${TK_TIME_QUICK.map(h => `<button type="button" data-t="${h}">${h}</button>`).join('')}<button type="button" data-t="">Sem horário</button></div>
+        <div class="tk-row2" style="margin-top:8px"><input type="time" id="tkfTime" value="${sh.time}" aria-label="Horário limite"></div></div>
+      <div class="tk-f" id="tkfRemBox"><label>ME AVISAR</label><div class="tk-pills" id="tkfRem">${TK_REM_OPTS.map(([m, n]) => `<button type="button" data-m="${m}">${n}</button>`).join('')}</div>
+        <p class="tk-hint">O aviso chega mesmo com o app fechado, se as notificações estiverem ativadas.</p></div>
+      <div class="tk-prev" id="tkfPrev" aria-hidden="true"><span class="tk-prev-i">N</span><div><b></b><span></span></div></div>
+    </div>
+    <div class="modal-foot">${t ? `<button class="btn btn-danger" data-action="del" style="margin-right:auto">Excluir</button>` : ''}<button class="btn btn-ghost" data-action="close">Cancelar</button><button class="btn btn-primary" data-action="save">${t ? 'Salvar' : 'Adicionar tarefa'}</button></div></div>`);
+  const root = $('tkRoot');
+  const $q = (s) => root.querySelector(s);
+  const paint = () => {
+    root.querySelectorAll('#tkfPri button').forEach(b => b.classList.toggle('on', b.dataset.p === sh.pri));
+    const dv = $q('#tkfDate').value, tdy = todayISO();
+    root.querySelectorAll('#tkfDay button').forEach(b => b.classList.toggle('on', dv === notifAddDays(tdy, Number(b.dataset.d))));
+    root.querySelectorAll('#tkfTimes button').forEach(b => b.classList.toggle('on', b.dataset.t === sh.time));
+    root.querySelectorAll('#tkfRem button').forEach(b => b.classList.toggle('on', sh.rem.has(Number(b.dataset.m))));
+    $q('#tkfRemBox').style.display = sh.time ? '' : 'none';
+    const ttl = ($q('#tkfTitle').value.trim() || 'Sua tarefa');
+    const m = [...sh.rem].sort((a, b) => b - a)[0];
+    const tx = sh.time && sh.rem.size ? tkRemText({ title: ttl, time: sh.time, pri: sh.pri }, m) : null;
+    $q('#tkfPrev').style.display = tx ? '' : 'none';
+    if (tx){ $q('#tkfPrev b').textContent = 'Norte · ' + tx.title; $q('#tkfPrev span').textContent = tx.body; }
+  };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.p){ sh.pri = b.dataset.p; }
+    else if (b.dataset.d !== undefined && b.closest('#tkfDay')){ $q('#tkfDate').value = notifAddDays(todayISO(), Number(b.dataset.d)); }
+    else if (b.dataset.t !== undefined && b.closest('#tkfTimes')){ sh.time = b.dataset.t; $q('#tkfTime').value = sh.time; }
+    else if (b.dataset.m !== undefined && b.closest('#tkfRem')){ const m = Number(b.dataset.m); sh.rem.has(m) ? sh.rem.delete(m) : sh.rem.add(m); }
+    else if (b.dataset.action === 'close'){ closeModal(); return; }
+    else if (b.dataset.action === 'del'){ closeModal(); tkDelete(id); return; }
+    else if (b.dataset.action === 'save'){ save(); return; }
+    else return;
+    paint();
+  });
+  $q('#tkfTime').addEventListener('input', () => { sh.time = $q('#tkfTime').value; paint(); });
+  $q('#tkfDate').addEventListener('input', paint);
+  $q('#tkfTitle').addEventListener('input', paint);
+  $q('#tkfTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); save(); } });
+  function save(){
+    const title = $q('#tkfTitle').value.trim();
+    if (!title){ showToast('Escreva o que precisa ser feito.'); $q('#tkfTitle').focus(); return; }
+    const date = $q('#tkfDate').value || todayISO();
+    const data = { title, pri: sh.pri, date, time: sh.time || '', rem: sh.time ? [...sh.rem].sort((a, b) => b - a) : [] };
+    closeModal();
+    NL.day = date;
+    tkSave(data, id);
+    if (!id) showToast('Tarefa adicionada.');
+  }
+  paint();
+  setTimeout(() => { try { if (!t) $q('#tkfTitle').focus(); } catch (e){} }, 60);
+}
+
+/* ---- Folha "Sua jornada" (nível, sequência e conquistas) ---- */
+function tkOpenJourney(){
+  const s = tkStats(), meta = tkMeta(), today = todayISO();
+  const wk = Array.from({ length: 7 }, (_, i) => notifAddDays(today, i - 6));
+  const wkHtml = wk.map(d => {
+    const dd = s.days[d], p = dd && dd.total && dd.done === dd.total;
+    const l = new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'narrow' }).toUpperCase();
+    return `<div class="tk-wd">${l}<i class="${p ? 'p' : (d === today ? 's' : '')}">${p ? tkIcon('check') : ''}</i></div>`;
+  }).join('');
+  const ach = TK_ACH.map(a => { const ok = a.ok(s); return `<div class="tk-a ${ok ? 'ok' : ''}"><span class="tk-a-i">${tkIcon(a.icon)}</span><div><b>${a.name}</b><small>${a.desc}</small></div></div>`; }).join('');
+  openModal(`<div id="tkRoot" style="display:contents"><div class="modal-head"><h3>Sua jornada</h3><button class="btn btn-icon btn-ghost" data-action="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body">
+      <div class="tk-jr"><div class="big">${s.level.n}</div><div class="sub">${s.xp} XP${s.next ? ` · faltam ${s.next.xp - s.xp} para ${s.next.n}` : ' · nível máximo'}</div>
+      <div class="tk-bar" style="margin:12px 6px 0"><i style="width:${s.pct}%"></i></div></div>
+      <div class="tk-stats"><div class="tk-stat"><b>${s.streak}</b><span>Sequência atual</span></div><div class="tk-stat"><b>${s.best}</b><span>Melhor sequência</span></div><div class="tk-stat"><b>${s.done}</b><span>Concluídas</span></div></div>
+      <div class="tk-sec" style="margin-top:4px">ÚLTIMOS 7 DIAS</div><div class="tk-week">${wkHtml}</div>
+      <div class="tk-sec">CONQUISTAS · ${TK_ACH.filter(a => a.ok(s)).length}/${TK_ACH.length}</div><div class="tk-ach">${ach}</div>
+      <p class="tk-hint">Cada tarefa vale 10 XP, mais bônus pela prioridade (alta +12, média +6, baixa +2) e +5 se feita antes do horário. Dia com todas as tarefas feitas rende +25 XP. Dias sem tarefas quebram a sequência.</p>
+      ${meta.hidden.length ? `<p class="tk-hint"><button class="tk-back" style="margin:0;padding:0" data-action="unhide">Voltar a sugerir hábitos ocultados (${meta.hidden.length})</button></p>` : ''}
+    </div></div>`);
+  const root = $('tkRoot');
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.action === 'close') closeModal();
+    else if (b.dataset.action === 'unhide'){ meta.hidden = []; mutate(); closeModal(); renderToday(); showToast('Hábitos ocultos voltaram às sugestões.'); }
+  });
+}
+
+/* ---- Tela "Hoje" ---- */
+function tkTaskHtml(t, now){
+  const p = TK_PRI[t.pri] || TK_PRI.m, late = tkIsLate(t, now);
+  const today = todayISO();
+  const lateTxt = late ? (t.date < today ? 'Atrasada · ' + tkDayLabel(t.date).toLowerCase() : 'Atrasada') : '';
+  return `<div class="tk-task ${t.done ? 'done' : ''} ${late ? 'late' : ''}" data-id="${t.id}" style="--pc:${p.color}">
+    <button type="button" class="tk-chk" data-tk="toggle" data-id="${t.id}" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done ? 'Desmarcar' : 'Concluir'} tarefa">${tkIcon('check')}</button>
+    <div class="tk-tbody" data-tk="edit" data-id="${t.id}"><div class="tk-tt">${escapeHtml(t.title)}</div>
+      <div class="tk-tm">${t.time ? `<span>${tkIcon('clock')}${t.time}</span>` : ''}<span><i class="pd"></i>${p.label}</span>${t.time && t.rem && t.rem.length ? `<span>${tkIcon('bell')}${t.rem.length > 1 ? t.rem.length + ' avisos' : (t.rem[0] === 0 ? 'No horário' : t.rem[0] === 60 ? '1 h antes' : t.rem[0] + ' min antes')}</span>` : ''}${lateTxt ? `<span class="late">${lateTxt}</span>` : ''}</div></div>
+  </div>`;
+}
+function renderToday(){
+  const el = $('tkToday'); if (!el) return;
+  const today = todayISO(); if (!NL.day) NL.day = today;
+  const day = NL.day, isToday = day === today, now = new Date();
+  const st = tkStats(), ro = ntAppReadOnly();
+  const pf = (t) => NL.pri === 'all' || (t.pri || 'm') === NL.pri;
+  const dayTasks = tkList().filter(t => t.date === day);
+  const lateAll = isToday ? tkList().filter(t => !t.done && tkIsLate(t, now) && t.date >= notifAddDays(today, -14)) : [];
+  const lateIds = new Set(lateAll.map(t => t.id));
+  const upAll = dayTasks.filter(t => !t.done && !lateIds.has(t.id)).sort(tkSort);
+  const doneAll = dayTasks.filter(t => t.done).sort((a, b) => String(b.doneAt || '').localeCompare(String(a.doneAt || '')));
+  const total = dayTasks.length, nDone = doneAll.length, rest = total - nDone;
+  const next = upAll.find(t => t.time);
+  let head, sub;
+  if (!total){ head = 'Dia livre'; sub = isToday ? 'Adicione sua primeira tarefa ou escolha um dos seus hábitos.' : 'Nenhuma tarefa planejada para este dia.'; }
+  else if (!rest){ head = 'Dia completo!'; sub = st.streak > 1 ? `Tudo feito. Sequência de ${st.streak} dias.` : 'Tudo feito por aqui. Ótimo trabalho.'; }
+  else {
+    head = nDone === 1 ? '1 concluída' : nDone + ' concluídas';
+    sub = `Falta${rest > 1 ? 'm' : ''} ${tkPlural(rest, 'tarefa', 'tarefas')}.` + (next ? ` A próxima vence às ${next.time}.` : '') + (lateAll.length ? ` ${tkPlural(lateAll.length, 'atrasada', 'atrasadas')}.` : '');
+  }
+  const C = 2 * Math.PI * 38, off = C * (1 - (total ? nDone / total : 0));
+  const sug = (!ro && day >= today) ? tkSuggestions(day) : [];
+  const filters = [['all', 'Todas', ''], ['h', 'Alta', TK_PRI.h.color], ['m', 'Média', TK_PRI.m.color], ['l', 'Baixa', TK_PRI.l.color]];
+  const sec = (title, arr, cls) => arr.length ? `<div class="tk-sec ${cls || ''}"><span>${title} · ${arr.length}</span></div><div class="tk-list">${arr.map(t => tkTaskHtml(t, now)).join('')}</div>` : '';
+  const lateF = lateAll.filter(pf).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))), upF = upAll.filter(pf), doneF = doneAll.filter(pf);
+  const anyShown = lateF.length + upF.length + doneF.length;
+  el.innerHTML = `
+    <div class="tk-head"><div><div class="tk-date">${escapeHtml(tkWeekday(day).toUpperCase())}</div><h2 class="tk-title">${isToday ? 'Seu dia' : tkDayLabel(day)}</h2></div>
+      <button type="button" class="tk-lvl" data-tk="journey" aria-label="Sua jornada: nível ${st.level.n}, sequência de ${st.streak} dias">${tkIcon('flame')}${st.streak}<small>${st.level.n}</small></button></div>
+    <div class="tk-daynav"><button type="button" class="tk-dn" data-tk="prev" aria-label="Dia anterior">${tkIcon('left')}</button><div class="tk-dlabel">${tkDayLabel(day)}</div><button type="button" class="tk-dn" data-tk="nextday" aria-label="Próximo dia">${tkIcon('right')}</button>${isToday ? '' : '<button type="button" class="tk-back" data-tk="today">Voltar para hoje</button>'}</div>
+    <div class="tk-card"><div class="tk-prog"><div class="tk-ring"><svg viewBox="0 0 92 92" aria-hidden="true"><defs><linearGradient id="tkGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E2B0"/><stop offset="1" stop-color="#B98F48"/></linearGradient></defs><circle class="bg" cx="46" cy="46" r="38"/><circle class="fg" cx="46" cy="46" r="38" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${nDone}/${total}</b></div>
+      <div class="tk-ptxt"><b>${head}</b><span>${escapeHtml(sub)}</span></div></div>
+      <div class="tk-xp"><div class="tk-xp-row"><span>NÍVEL <em>${st.level.n.toUpperCase()}</em></span><span>${st.xp} XP${st.next ? ' / ' + st.next.xp : ''}</span></div><div class="tk-bar"><i style="width:${st.pct}%"></i></div></div></div>
+    ${sug.length ? `<div class="tk-sec"><span>SEUS HÁBITOS</span><button type="button" class="lnk" data-tk="addall">Adicionar todos</button></div><div class="tk-habits">${sug.slice(0, 8).map(g => `<div class="tk-hab"><button type="button" data-tk="hab" data-key="${escapeHtml(g.key)}">${tkIcon('repeat')}${escapeHtml(g.last.title)}<small>${g.dates.size} dias</small></button><button type="button" class="x" data-tk="hidehab" data-key="${escapeHtml(g.key)}" aria-label="Não sugerir mais" title="Não sugerir mais">×</button></div>`).join('')}</div>` : ''}
+    ${total || lateAll.length ? `<div class="tk-filters" role="tablist" aria-label="Filtrar por prioridade">${filters.map(([k, n, c]) => `<button type="button" class="tk-fl ${NL.pri === k ? 'on' : ''}" data-tk="pri" data-p="${k}">${c ? `<i style="background:${c}"></i>` : ''}${n}</button>`).join('')}</div>` : ''}
+    ${sec('ATRASADAS', lateF, 'late')}${sec(isToday ? 'PRÓXIMAS' : 'TAREFAS', upF)}${sec('CONCLUÍDAS', doneF)}
+    ${!anyShown ? `<div class="tk-empty">${tkIcon(total || lateAll.length ? 'target' : 'sun')}<h3>${total || lateAll.length ? 'Nada nesse filtro' : 'Comece o dia com calma'}</h3><p>${total || lateAll.length ? 'Escolha outra prioridade para ver as demais tarefas.' : 'Anote o que precisa fazer, defina o horário e deixe o Norte te avisar na hora certa.'}</p></div>` : ''}
+    ${ro ? '' : `<button type="button" class="btn btn-primary tk-add" data-tk="new">${tkIcon('plus')}Nova tarefa</button>`}`;
+  tkRenderTabs();
+}
+function tkRenderTabs(){
+  const box = $('tkTabs'); if (!box) return;
+  const view = $('view-notes'); if (view) view.dataset.tab = NL.tab;
+  const today = todayISO(), now = new Date();
+  const pendToday = tkList().filter(t => !t.done && (t.date === today || tkIsLate(t, now))).length;
+  const rem = pendingReminderCount();
+  const cnt = { today: pendToday, notes: 0, reminders: rem };
+  box.innerHTML = [['today', 'Hoje'], ['notes', 'Notas'], ['reminders', 'Lembretes']].map(([k, n]) => `<button type="button" class="tk-tab ${NL.tab === k ? 'on' : ''}" role="tab" aria-selected="${NL.tab === k}" data-tab="${k}">${n}${cnt[k] ? `<b>${cnt[k]}</b>` : ''}</button>`).join('');
+}
+function tkSetTab(tab){ NL.tab = tab; renderNotes(); }
+(function tkWire(){
+  $('tkTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) tkSetTab(b.dataset.tab); });
+  $('tkToday').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tk]'); if (!b) return;
+    const act = b.dataset.tk, day = NL.day || todayISO();
+    if (act === 'toggle') tkToggle(b.dataset.id);
+    else if (act === 'edit') tkOpenSheet(b.dataset.id);
+    else if (act === 'new') tkOpenSheet(null, day);
+    else if (act === 'journey') tkOpenJourney();
+    else if (act === 'prev'){ NL.day = notifAddDays(day, -1); renderToday(); }
+    else if (act === 'nextday'){ NL.day = notifAddDays(day, 1); renderToday(); }
+    else if (act === 'today'){ NL.day = todayISO(); renderToday(); }
+    else if (act === 'pri'){ NL.pri = b.dataset.p; renderToday(); }
+    else if (act === 'hab' || act === 'addall'){
+      if (tkReadOnly()) return;
+      const all = tkSuggestions(day);
+      const pick = act === 'hab' ? all.filter(g => g.key === b.dataset.key) : all;
+      pick.forEach(g => tkAddFromHabit(g, day));
+      if (pick.length){ mutate(); renderToday(); showToast(pick.length === 1 ? 'Hábito adicionado ao dia.' : tkPlural(pick.length, 'hábito adicionado', 'hábitos adicionados') + ' ao dia.'); }
+    }
+    else if (act === 'hidehab'){
+      if (tkReadOnly()) return;
+      const m = tkMeta(); if (!m.hidden.includes(b.dataset.key)) m.hidden.push(b.dataset.key);
+      mutate(); renderToday(); showToast('Esse hábito não será mais sugerido.');
+    }
+  });
+  setInterval(() => { try { tkCheckReminders(); if (currentView === 'notes' && NL.tab === 'today' && !document.getElementById('modalBackdrop').classList.contains('show')) renderToday(); } catch (err){} }, 30000);
+  setTimeout(() => { try { tkCheckReminders(); } catch (err){} }, 2500);
+})();
 
 // As notas podem aparecer tanto na tela de Notas quanto vinculadas dentro do
 // detalhe de um Grupo — usar isso ao invés de chamar renderNotes() direto
@@ -10225,6 +10737,11 @@ function notifBuildSchedule(){
       out.push({ key: `${it.kind}|${it.id}|${it.due}`, due: it.due, view: notifText(it, 'today').view, texts });
     });
   });
+  // tarefas do dia: avisos com horário exato (o servidor envia com o app fechado)
+  const nowMs = Date.now();
+  profs.forEach(pf => {
+    tkCollectReminders(pf.data, nowMs, 72 * 3600000).forEach(r => out.push({ key: r.key, at: r.at, title: (multi && pf.name ? r.title + ` (${pf.name})` : r.title), body: r.body, view: 'notes' }));
+  });
   return out;
 }
 async function notifSyncSchedule(force){
@@ -10408,6 +10925,10 @@ function notifInit(){
   setTimeout(notifCheckDue, 1500);
   const p = new URLSearchParams(location.search).get('open');
   if (p){ try { switchView(p); history.replaceState(null, '', location.pathname); } catch (e){} }
+  if (new URLSearchParams(location.search).get('task') === '1'){
+    try { history.replaceState(null, '', location.pathname); } catch (e){}
+    setTimeout(() => { try { NL.tab = 'today'; NL.day = todayISO(); switchView('notes'); tkOpenSheet(null, todayISO()); } catch (e){} }, 700);
+  }
 }
 setInterval(() => { if (state && state.fixedBills) notifCheckDue(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state && state.fixedBills) notifCheckDue(); });
@@ -10634,6 +11155,7 @@ function openNotifModal(){
 /* Verifica lembretes periodicamente (só funciona com o app aberto no navegador —
    não existe "aviso com app fechado" sem um serviço de push no backend). */
 function checkReminders(){
+  try { tkCheckReminders(); } catch (e){}
   const dueNow = state.notes.filter(n => isReminderDue(n) && !n.notifiedOnce);
   notifCheckDue();
   if (!dueNow.length) return;

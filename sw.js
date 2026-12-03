@@ -11,7 +11,7 @@
 //
 // Ao publicar uma atualização importante do app, mude o número da versão
 // abaixo (CACHE_NAME) — isso força os aparelhos a baixarem tudo de novo.
-const CACHE_NAME = 'norte-financeiro-v14';
+const CACHE_NAME = 'norte-financeiro-v15';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
@@ -95,12 +95,26 @@ async function swCheckDue() {
   const schedule = (await idbGet('schedule')) || [];
   if (!schedule.length) return;
   const now = new Date();
-  if (now.getHours() < prefs.hour) return;
+  const billsOpen = now.getHours() >= prefs.hour;
   const at = (n) => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n));
   const today = at(0), tomorrow = at(1), in2 = at(2);
   const sent = (await idbGet('sent')) || {};
   let changed = false;
   for (const it of schedule) {
+    if (it.at) {
+      // tarefa do dia: avisa no horário certo (janela de 20 min)
+      const nowMs = Date.now();
+      if (nowMs >= it.at && nowMs - it.at <= 20 * 60000 && !sent[it.key]) {
+        await self.registration.showNotification(it.title, {
+          body: it.body, tag: it.key, icon: 'icon-192.png', badge: 'badge-96.png', vibrate: [140, 70, 140], timestamp: Date.now(),
+          data: { view: it.view || null, url: './index.html' + (it.view ? '?open=' + it.view : '') },
+        });
+        sent[it.key] = Date.now();
+        changed = true;
+      }
+      continue;
+    }
+    if (!billsOpen) continue;
     const when = it.due === today ? 'today' : it.due === tomorrow ? 'tomorrow' : it.due === in2 ? 'in2' : null;
     if (!when) continue;
     if ((when === 'today' && !prefs.dayOf) || (when === 'tomorrow' && !prefs.dayBefore) || (when === 'in2' && !prefs.twoDays)) continue;
