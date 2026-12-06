@@ -732,6 +732,25 @@ html[data-theme="dark"] .tk-f input[type=date], html[data-theme="dark"] .tk-f in
 @keyframes tkPop{from{transform:scale(.7); opacity:0;} to{transform:none; opacity:1;}} @keyframes tkFade{from{opacity:0;} to{opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .tk-conf{display:none;} .tk-cele-c{animation:none;} }
 
+
+/* ---- A pagar / a receber: registro parcial ---- */
+.pay-prog{margin-top:7px; display:flex; flex-direction:column; gap:5px; max-width:300px;} .pay-prog span{font-size:12px; color:var(--text-dim);}
+.pay-bar{height:5px; border-radius:99px; background:color-mix(in srgb, var(--text) 10%, transparent); overflow:hidden;} .pay-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--accent-deep), var(--accent-hover));}
+.rc-sum{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; margin-bottom:18px; border-radius:18px; background:linear-gradient(180deg, var(--surface-2), var(--surface)); border:1px solid color-mix(in srgb, var(--accent) 28%, var(--border-soft));}
+.rc-sum > div:first-child{min-width:0;} .rc-sum b{display:block; font-size:15px; overflow-wrap:anywhere;} .rc-sum span{font-size:12.5px; color:var(--text-dim);}
+.rc-rem{text-align:right; flex:none;} .rc-rem small{display:block; font-size:11px; color:var(--text-faint); letter-spacing:.06em; text-transform:uppercase;} .rc-rem b{font-family:var(--font-mono); font-size:19px; color:var(--accent);}
+.rc-select{width:100%; box-sizing:border-box; padding:13px 15px; border-radius:14px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); background:var(--bg); color:var(--text); font:inherit; font-size:15px;}
+.tk-f input[type=number]{width:100%; box-sizing:border-box; padding:13px 15px; border-radius:14px; border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); background:var(--bg); color:var(--text); font:inherit; font-size:20px; font-family:var(--font-mono); outline:none;}
+/* atalho no dashboard */
+.dash-tk{display:flex; align-items:center; gap:14px; width:100%; box-sizing:border-box; margin:0 0 16px; padding:14px 16px; border-radius:22px; text-align:left; cursor:pointer; font:inherit; color:var(--text); background:linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 86%, var(--bg))); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border-soft)); box-shadow:0 16px 36px -26px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .18s var(--ease), border-color .2s var(--ease);}
+.dash-tk:hover{border-color:var(--accent); transform:translateY(-1px);}
+.dash-tk-i{flex:none; width:46px; height:46px; border-radius:15px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent-hover),var(--accent-deep)); color:var(--accent-ink);} .dash-tk-i .nt-i{width:23px; height:23px;}
+.dash-tk-t{flex:1; min-width:0;} .dash-tk-t small{display:block; font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--accent);} .dash-tk-t b{display:block; font-family:var(--font-display); font-weight:400; font-size:22px; line-height:1.2; margin-top:1px;} .dash-tk-t span{display:block; font-size:12.5px; color:var(--text-dim); margin-top:2px;}
+.dash-tk-bar{height:5px; border-radius:99px; background:color-mix(in srgb, var(--text) 10%, transparent); margin-top:8px; overflow:hidden; max-width:320px;} .dash-tk-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent-deep),var(--accent-hover));}
+.dash-tk-s{flex:none; display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; padding:7px 11px; border-radius:99px; background:color-mix(in srgb, var(--accent) 12%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);} .dash-tk-s .nt-i{width:15px; height:15px; color:#F08A3C;}
+.dash-tk-add{flex:none; width:38px; height:38px; border-radius:12px; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); background:transparent; color:var(--accent); display:inline-grid; place-items:center; cursor:pointer; padding:0;} .dash-tk-add:hover{background:color-mix(in srgb, var(--accent) 14%, transparent);} .dash-tk-add .nt-i{width:18px; height:18px;}
+@media(max-width:560px){ .dash-tk-s{display:none;} .dash-tk-t b{font-size:20px;} }
+
 /* ======================= NOTAS — editor ======================= */
 body.ne-open{overflow:hidden;}
 .ne{position:fixed; left:0; right:0; top:0; height:100%; z-index:45; background:var(--scrim); display:flex; justify-content:center;}
@@ -2184,6 +2203,7 @@ html[data-theme="light"] .sim-hero .sim-hero-v{background:linear-gradient(180deg
             <div id="petCard" class="pet-wrap"></div>
           </div>
         </div>
+        <div id="dashTasks"></div>
         <div class="grid grid-2">
           <div class="balance-hero" id="saldoHero">
             <div class="balance-hero-head">
@@ -3485,6 +3505,7 @@ const ICONS = {
 /* -------------------- ESTADO -------------------- */
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard' },
+  { id: 'notes', label: 'Notas & Lembretes' },
   { id: 'transactions', label: 'Transações' },
   { id: 'catexplorer', label: 'Por Categoria' },
   { id: 'cards', label: 'Cartões' },
@@ -3498,7 +3519,6 @@ const NAV_ITEMS = [
   { id: 'reports', label: 'Relatórios' },
   { id: 'calculator', label: 'Calculadora & Simulações' },
   { id: 'aichat', label: 'Chat com IA' },
-  { id: 'notes', label: 'Notas & Lembretes' },
   { id: 'settings', label: 'Conta' },
 ];
 
@@ -3980,6 +4000,8 @@ function ensureIntegrity(){
     if (p.settledTransactionId === undefined) p.settledTransactionId = null;
     if (p.accountId === undefined) p.accountId = null;
     if (p.reminderNotified === undefined) p.reminderNotified = false;
+    if (!Array.isArray(p.payments)) p.payments = [];
+    if (p.total === undefined) p.total = null;
   });
   state.budgets = state.budgets || [];
   state.goals = state.goals || [];
@@ -4841,6 +4863,7 @@ function renderDashboard(){
   const prevYm = months[months.length-2];
 
   renderHeroBalance();
+  try { renderDashTasks(); } catch (err){}
 
   renderShortProjection();
   renderLongProjection(longProjectionMonths);
@@ -7954,16 +7977,19 @@ function renderPayables(){
     const status = payableStatusInfo(p);
     const kindTag = `<span class="tag" style="${p.kind==='pay'?'color:var(--negative);':'color:var(--positive);'}">${p.kind==='pay'?'A pagar':'A receber'}</span>`;
     const dueLabel = p.dueDate ? `Vence ${fmtDate(p.dueDate)}` : 'Sem prazo definido';
+    const paid = (p.payments || []).reduce((s, x) => s + Number(x.amount), 0), tot = Number(p.total || p.value), partial = p.status === 'pending' && paid > 0;
+    const verbDone = p.kind === 'pay' ? 'pago' : 'recebido';
+    const partialLine = partial ? `<div class="pay-prog"><div class="pay-bar"><i style="width:${Math.min(100, Math.round(paid / tot * 100))}%"></i></div><span>Já ${verbDone}: ${fmtBRL(paid)} de ${fmtBRL(tot)}</span></div>` : (p.status === 'settled' && (p.payments || []).length > 1 ? `<div class="meta" style="margin-top:2px">${p.payments.length} ${p.kind === 'pay' ? 'pagamentos' : 'recebimentos'} registrados</div>` : '');
     return `<div class="card bill-card">
       <div class="icon-wrap" style="color:${p.kind==='pay'?getCss('--negative'):getCss('--positive')}">${ICONS.payables}</div>
       <div class="info">
         <div class="name">${escapeHtml(p.description)} ${kindTag}</div>
-        <div class="meta">${dueLabel}${p.person?' · '+escapeHtml(p.person):''}${cat?' · '+escapeHtml(cat.name):''}</div>
+        <div class="meta">${dueLabel}${p.person?' · '+escapeHtml(p.person):''}${cat?' · '+escapeHtml(cat.name):''}</div>${partialLine}
       </div>
       <div class="bill-actions">
         <div class="num" style="font-weight:600;">${fmtBRL(p.value)}</div>
-        <span class="${status.cls || 'badge-pending'}" style="${!status.cls?'background:var(--surface-2); color:var(--text-dim);':''}">${status.label}</span>
-        ${p.status==='pending' ? `<button class="btn btn-primary btn-sm" data-action="settle" data-id="${p.id}">${p.kind==='pay'?'Marcar como pago':'Marcar como recebido'}</button>` : ''}
+        <span class="${status.cls || 'badge-pending'}" style="${!status.cls?'background:var(--surface-2); color:var(--text-dim);':''}">${partial && !isPayableOverdue(p) ? 'Parcial' : status.label}</span>
+        ${p.status==='pending' ? `<button class="btn btn-primary btn-sm" data-action="settle" data-id="${p.id}">${partial ? (p.kind==='pay'?'Registrar pagamento':'Registrar recebimento') : (p.kind==='pay'?'Marcar como pago':'Marcar como recebido')}</button>` : ''}
         <button class="btn btn-icon btn-sm btn-ghost" data-action="edit" data-id="${p.id}" aria-label="Editar">${ICONS.edit}</button>
         <button class="btn btn-icon btn-sm btn-ghost" data-action="del" data-id="${p.id}" aria-label="Excluir">${ICONS.trash}</button>
       </div>
@@ -7988,7 +8014,7 @@ function openPayableModal(id){
       </div>
       <div class="field"><label>Descrição</label><input type="text" id="pDesc" value="${editing?escapeHtml(editing.description):''}" placeholder="Ex: Conserto do carro"></div>
       <div class="form-row">
-        <div class="field"><label>Valor (R$)</label><input type="number" step="0.01" class="num-input" id="pValue" value="${editing?editing.value:''}"></div>
+        <div class="field"><label>${editing && (editing.payments || []).length ? 'Valor restante (R$)' : 'Valor (R$)'}</label><input type="number" step="0.01" class="num-input" id="pValue" value="${editing?editing.value:''}"></div>
         <div class="field"><label>Vencimento (opcional)</label><input type="date" id="pDueDate" value="${editing&&editing.dueDate?editing.dueDate:''}"></div>
       </div>
       <div class="field">
@@ -8025,31 +8051,98 @@ function openPayableModal(id){
       person: root.querySelector('#pPerson').value.trim(),
       notes: root.querySelector('#pNotes').value.trim(),
     };
-    if (editing) Object.assign(editing, payload);
-    else state.payables.push({ id: uid(), status: 'pending', settledAt: null, settledTransactionId: null, accountId: null, reminderNotified: false, ...payload });
+    if (editing){ Object.assign(editing, payload); if ((editing.payments || []).length){ editing.total = Math.round((editing.payments.reduce((s, x) => s + Number(x.amount), 0) + Number(editing.value)) * 100) / 100; } }
+    else state.payables.push({ id: uid(), status: 'pending', settledAt: null, settledTransactionId: null, accountId: null, reminderNotified: false, payments: [], total: null, ...payload });
     mutate(); closeModal(); renderPayables(); showToast(editing?'Item atualizado.':'Item adicionado.');
   });
 }
-async function settlePayable(id){
+const PAY_METHODS_IN = ['pix', 'cash', 'transfer', 'debit', 'other'];
+const PAY_METHODS_OUT = ['pix', 'cash', 'debit', 'boleto', 'transfer', 'other'];
+function payableRound(n){ return Math.round(Number(n) * 100) / 100; }
+function settlePayable(id){
   const p = state.payables.find(x => x.id === id);
   if (!p) return;
+  if (ntAppReadOnly()){ showToast('Modo leitura ativado — desative para registrar pagamentos.'); return; }
   if (!state.accounts.length){ showToast('Cadastre uma conta primeiro.'); switchView('accounts'); return; }
-  const verb = p.kind === 'pay' ? 'sair' : 'entrar';
-  const accountId = await promptAccountModal(
-    p.kind === 'pay' ? 'Marcar como pago' : 'Marcar como recebido',
-    `De qual conta o valor vai ${verb}? (${fmtBRL(p.value)} — ${escapeHtml(p.description)})`,
-    state.accounts[0].id
-  );
-  if (!accountId) return;
-  const tx = {
-    id: uid(), type: p.kind === 'pay' ? 'expense' : 'income', date: todayISO(), value: Number(p.value),
-    accountId, categoryId: p.categoryId, description: p.description,
-    notes: p.person ? `Referente a: ${p.person}` : '', tagId: null, receiptData: null, reaction: null, paymentMethod: 'transfer', cardId: null,
+  const isPay = p.kind === 'pay';
+  const remaining = payableRound(p.value);
+  const paidSoFar = (p.payments || []).reduce((s, x) => s + Number(x.amount), 0);
+  const total = payableRound(p.total || p.value);
+  const methods = (isPay ? PAY_METHODS_OUT : PAY_METHODS_IN).map(k => paymentMethodInfo(k)).filter(Boolean);
+  const isWallet = (a) => heroAccKind(a.type) === 'wallet';
+  const wallet = state.accounts.find(isWallet);
+  let method = 'pix';
+  const person = (p.person || '').trim();
+  const q = isPay ? (person ? `Quanto você pagou para ${escapeHtml(person)}?` : 'Quanto você pagou?') : (person ? `Quanto ${escapeHtml(person)} te pagou?` : 'Quanto você recebeu?');
+  const accOpts = () => state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}${isWallet(a) ? ' — dinheiro em espécie' : ''}</option>`).join('');
+  openModal(`<div id="rcRoot" style="display:contents"><div class="modal-head"><h3>${isPay ? 'Registrar pagamento' : 'Registrar recebimento'}</h3><button class="btn btn-icon btn-ghost" data-action="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body">
+      <div class="rc-sum"><div><b>${escapeHtml(p.description)}</b><span>${person ? escapeHtml(person) + ' · ' : ''}${isPay ? 'A pagar' : 'A receber'}</span></div>
+        <div class="rc-rem"><small>${paidSoFar > 0 ? 'Falta' : 'Valor'}</small><b>${fmtBRL(remaining)}</b>${paidSoFar > 0 ? `<small>de ${fmtBRL(total)}</small>` : ''}</div></div>
+      <div class="tk-f"><label for="rcAmount">${q.toUpperCase()}</label>
+        <input type="number" step="0.01" min="0.01" inputmode="decimal" id="rcAmount" value="${remaining}" autocomplete="off">
+        <div class="tk-pills" style="margin-top:8px" id="rcQuick"><button type="button" data-f="1">Valor total</button><button type="button" data-f="0.5">Metade</button></div>
+        <p class="tk-hint" id="rcHint"></p></div>
+      <div class="tk-f"><label>${isPay ? 'COMO VOCÊ PAGOU' : 'COMO FOI RECEBIDO'}</label><div class="tk-pills" id="rcMethods">${methods.map(m => `<button type="button" data-m="${m.key}">${m.key === 'cash' ? 'Dinheiro (espécie)' : m.label}</button>`).join('')}</div></div>
+      <div class="tk-f"><label for="rcAccount">${isPay ? 'DE QUAL CONTA SAIU' : 'EM QUAL CONTA ENTROU'}</label><select id="rcAccount" class="rc-select">${accOpts()}</select><p class="tk-hint" id="rcAccHint"></p></div>
+      <div class="tk-f"><label for="rcDate">DATA</label><input type="date" id="rcDate" value="${todayISO()}" max="${todayISO()}"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-action="close">Cancelar</button><button class="btn btn-primary" data-action="save" id="rcSave">${isPay ? 'Registrar pagamento' : 'Registrar recebimento'}</button></div></div>`);
+  const root = $('rcRoot'), $q = (s) => root.querySelector(s);
+  const amount = () => payableRound($q('#rcAmount').value || 0);
+  const paint = () => {
+    root.querySelectorAll('#rcMethods button').forEach(b => b.classList.toggle('on', b.dataset.m === method));
+    const a = amount(), left = payableRound(remaining - a);
+    const hint = $q('#rcHint');
+    if (!(a > 0)) hint.textContent = 'Informe um valor maior que zero.';
+    else if (a > remaining + 0.004) hint.textContent = `O valor é maior que o restante (${fmtBRL(remaining)}).`;
+    else if (left <= 0.004) hint.textContent = isPay ? 'Isso quita este item.' : 'Isso quita este item: ele vai para "Resolvidos".';
+    else hint.textContent = `Ainda ${isPay ? 'faltam' : 'vão faltar'} ${fmtBRL(left)}. O item continua pendente com esse valor.`;
+    hint.style.color = a > remaining + 0.004 ? 'var(--negative)' : '';
+    const acc = state.accounts.find(x => x.id === $q('#rcAccount').value);
+    $q('#rcAccHint').textContent = method === 'cash' && !wallet ? 'Você ainda não tem uma conta de dinheiro em espécie (tipo "Carteira"). Escolha uma conta ou crie a carteira em Contas & Categorias.' : (acc && isWallet(acc) ? 'O valor será somado ao dinheiro em mãos.' : '');
   };
-  state.transactions.push(tx);
-  p.status = 'settled'; p.settledAt = new Date().toISOString(); p.settledTransactionId = tx.id; p.accountId = accountId;
-  mutate(); closeModal(); renderPayables(); renderCurrentView();
-  showToast(p.kind === 'pay' ? 'Marcado como pago e lançado na conta.' : 'Marcado como recebido e lançado na conta.');
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.action === 'close'){ closeModal(); return; }
+    if (b.dataset.action === 'save'){ save(); return; }
+    if (b.dataset.f){ $q('#rcAmount').value = payableRound(remaining * Number(b.dataset.f)); }
+    else if (b.dataset.m){
+      method = b.dataset.m;
+      if (method === 'cash' && wallet) $q('#rcAccount').value = wallet.id;
+      else if (method !== 'cash'){ const cur = state.accounts.find(x => x.id === $q('#rcAccount').value); if (cur && isWallet(cur)){ const other = state.accounts.find(x => !isWallet(x)); if (other) $q('#rcAccount').value = other.id; } }
+    } else return;
+    paint();
+  });
+  $q('#rcAmount').addEventListener('input', paint);
+  $q('#rcAccount').addEventListener('change', paint);
+  $q('#rcAmount').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); save(); } });
+  function save(){
+    const a = amount();
+    if (!(a > 0)){ showToast('Informe quanto foi ' + (isPay ? 'pago.' : 'recebido.')); return; }
+    if (a > remaining + 0.004){ showToast(`O valor é maior que o restante (${fmtBRL(remaining)}).`); return; }
+    const accountId = $q('#rcAccount').value; if (!accountId) return;
+    const date = $q('#rcDate').value || todayISO();
+    const full = payableRound(remaining - a) <= 0.004;
+    const tx = {
+      id: uid(), type: isPay ? 'expense' : 'income', date, value: a,
+      accountId, categoryId: p.categoryId, description: p.description + (!full || (p.payments || []).length ? ' (parcial)' : ''),
+      notes: person ? `Referente a: ${person}` : '', tagId: null, receiptData: null, reaction: null, paymentMethod: method, cardId: null,
+    };
+    state.transactions.push(tx);
+    if (!Array.isArray(p.payments)) p.payments = [];
+    if (p.total == null) p.total = payableRound(p.value);
+    p.payments.push({ id: uid(), amount: a, date, accountId, method, txId: tx.id });
+    p.accountId = accountId; p.settledTransactionId = tx.id;
+    if (full){ p.status = 'settled'; p.settledAt = new Date().toISOString(); p.value = p.total; }
+    else p.value = payableRound(remaining - a);
+    mutate(); closeModal(); renderPayables(); renderCurrentView();
+    const acc = state.accounts.find(x => x.id === accountId);
+    showToast(full ? (isPay ? 'Pago por completo e lançado na conta.' : 'Recebido por completo e lançado na conta.')
+      : `${fmtBRL(a)} ${isPay ? 'pagos' : 'recebidos'}${acc ? ' em ' + acc.name : ''}. Falta ${fmtBRL(p.value)}.`, 4200);
+  }
+  paint();
+  setTimeout(() => { try { const i = $q('#rcAmount'); i.focus(); i.select(); } catch (e){} }, 60);
 }
 async function deletePayable(id){
   const idx = state.payables.findIndex(p => p.id === id);
@@ -10340,6 +10433,33 @@ function tkSetTab(tab){ NL.tab = tab; renderNotes(); }
   });
   setInterval(() => { try { tkCheckReminders(); if (currentView === 'notes' && NL.tab === 'today' && !document.getElementById('modalBackdrop').classList.contains('show')) renderToday(); } catch (err){} }, 30000);
   setTimeout(() => { try { tkCheckReminders(); } catch (err){} }, 2500);
+})();
+
+function renderDashTasks(){
+  const el = $('dashTasks'); if (!el) return;
+  const today = todayISO(), now = new Date();
+  const day = tkList().filter(t => t.date === today), total = day.length, done = day.filter(t => t.done).length, rest = total - done;
+  const late = tkList().filter(t => !t.done && tkIsLate(t, now)).length;
+  const st = tkStats();
+  const next = day.filter(t => !t.done && t.time && !tkIsLate(t, now)).sort(tkSort)[0];
+  let title, sub;
+  if (!total && !late){ title = 'Planeje o seu dia'; sub = 'Anote suas tarefas, defina horários e receba avisos na hora certa.'; }
+  else if (!rest && !late){ title = 'Dia completo!'; sub = `${total} de ${total} tarefas feitas${st.streak > 1 ? ' · sequência de ' + st.streak + ' dias' : ''}.`; }
+  else { title = `${done} de ${total} tarefas de hoje`; sub = (rest ? `Falta${rest > 1 ? 'm' : ''} ${rest}.` : '') + (next ? ` Próxima às ${next.time}.` : '') + (late ? ` ${late} atrasada${late > 1 ? 's' : ''}.` : ''); }
+  el.innerHTML = `<button type="button" class="dash-tk" data-dt="open" aria-label="Abrir Notas e Lembretes">
+    <span class="dash-tk-i">${ntIcon('notebook-pen')}</span>
+    <span class="dash-tk-t"><small>NOTAS &amp; LEMBRETES</small><b>${escapeHtml(title)}</b><span>${escapeHtml(sub.trim())}</span>${total ? `<div class="dash-tk-bar"><i style="width:${Math.round(done / total * 100)}%"></i></div>` : ''}</span>
+    ${st.streak ? `<span class="dash-tk-s" title="Sequência de dias perfeitos">${tkIcon('flame')}${st.streak}</span>` : ''}
+    ${ntAppReadOnly() ? '' : `<span class="dash-tk-add" data-dt="new" role="button" tabindex="0" aria-label="Nova tarefa" title="Nova tarefa">${tkIcon('plus')}</span>`}
+  </button>`;
+}
+(function dashTasksWire(){
+  $('dashTasks').addEventListener('click', (e) => {
+    const n = e.target.closest('[data-dt="new"]');
+    NL.tab = 'today'; NL.day = todayISO();
+    switchView('notes');
+    if (n) setTimeout(() => tkOpenSheet(null, todayISO()), 60);
+  });
 })();
 
 // As notas podem aparecer tanto na tela de Notas quanto vinculadas dentro do
